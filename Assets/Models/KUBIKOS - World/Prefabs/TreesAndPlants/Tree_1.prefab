@@ -12,12 +12,15 @@ GameObject:
   - component: {fileID: 33344680949092372}
   - component: {fileID: 23536827596095690}
   - component: {fileID: 709149434270437975}
+  - component: {fileID: 8821674749767536460}
+  - component: {fileID: 7507129707044091081}
+  - component: {fileID: 5244945004565426390}
   m_Layer: 0
   m_Name: Tree_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 4294967295
+  m_StaticEditorFlags: 4294967291
   m_IsActive: 1
 --- !u!4 &4981444345143454
 Transform:
@@ -104,8 +107,72 @@ MeshCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 4300000, guid: 9cad59b19b7b8be41805dbf9cc7dbd28, type: 3}
+--- !u!114 &8821674749767536460
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1056644026371062}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9fa67a69d00e53643b71c4de4575aec0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  visible: 0.1
+  radius: 3
+  duration: 0.25
+  solid:
+  - {fileID: 2100000, guid: c2341a7d52e33dc45bf140b5c86be5f0, type: 2}
+  faded:
+  - {fileID: 2100000, guid: 7ef407280ca94794ab55aa7d000acb1b, type: 2}
+  origin: {x: -0.2873059, y: -0.000011503696, z: -0.27792236}
+  cellSize: {x: 0.125, y: 0.039639413, z: 0.125}
+  sizeX: 9
+  sizeZ: 7
+  cells: 3f0000007f00ff0f7fc0ff7f1fc0ff7f01c0ff7f0080ff07000000000000000000000000ff037f00e0cfff3fe03f00f83ffc3fc007c03ff000c0ff3f00e00f000000000000000000ff3fff0000feff3fe0ff3fe07fff3f8003fe7fe000fcff3f00c07f0000e03f0000000000ff0fff00ffffff1ffeffffff1fff07f001feffff00fcff1f0000e00000f03f0000000000000000000300000003c0ff0f01c0ff1f00f0ff0f0030f00000f07f0000f03f00000000000000000000000000000000000000000000801f0000f03f0000f01f000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+--- !u!114 &7507129707044091081
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1056644026371062}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5064fdc1fe4fc745b2dd2f48eb637dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  collectibleType: 1
+  renewal: 0
+  amount: 5
+  regrowTime: 150
+  stumpPrefab: {fileID: 1036558576335800, guid: 61c08079e8fb67f42bcd818760cf1c76, type: 3}
+--- !u!136 &5244945004565426390
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1056644026371062}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.2873059
+  m_Height: 1.5746118
+  m_Direction: 1
+  m_Center: {x: 0, y: 0.4999885, z: 0.000000029802322}

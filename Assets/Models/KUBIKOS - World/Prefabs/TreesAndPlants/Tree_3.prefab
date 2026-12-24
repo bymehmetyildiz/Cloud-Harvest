@@ -12,12 +12,15 @@ GameObject:
   - component: {fileID: 33145491498330002}
   - component: {fileID: 23354819504817718}
   - component: {fileID: 6749648514359109874}
+  - component: {fileID: 8315018151287437404}
+  - component: {fileID: 6811677877618209561}
+  - component: {fileID: 7335399627052389342}
   m_Layer: 0
   m_Name: Tree_3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 4294967295
+  m_StaticEditorFlags: 4294967291
   m_IsActive: 1
 --- !u!4 &4419868420391122
 Transform:
@@ -104,8 +107,72 @@ MeshCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 4300000, guid: 826fa5e04efc3c644a1f195048a6825a, type: 3}
+--- !u!114 &8315018151287437404
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1317306537682800}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9fa67a69d00e53643b71c4de4575aec0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  visible: 0.1
+  radius: 3
+  duration: 0.25
+  solid:
+  - {fileID: 2100000, guid: c2341a7d52e33dc45bf140b5c86be5f0, type: 2}
+  faded:
+  - {fileID: 2100000, guid: 7ef407280ca94794ab55aa7d000acb1b, type: 2}
+  origin: {x: -0.32063964, y: 0, z: -0.63162965}
+  cellSize: {x: 0.083333336, y: 0.033149805, z: 0.083333336}
+  sizeX: 12
+  sizeZ: 13
+  cells: 0000000000e0ff0300f0ff0f00f0ff1f00f0ff1f00f0ff0f00fcff0000fc070000fc070000000000000000000000000000f0ff0300e0ff3f0000007c000000700000007800fc073e00feff1f00c63f0000fe1f0000fc0f00000000000000000000f0ff0f0000007c000000e0000000c0000000c000fc0ff00010183f00fcff070000180000fe0f00000000000000000000f0ff1f00000070000000c000f8ff8001fcff8001fe0fe0000e1c7c00feff0f0000180000fc0f00000000000000000000f0ff1f00000070000000c000f8ff8001fcff8003ff03e0c7ff0f3cf0ffff0fe0fb0f0000fc0700000000000000000000f0ff0f0000003e000000e001ff00c013ff01e077fe0070ffffc13ffefeff07e0ff0100003c0000000000000000000001e0ff0003f0ff1f07ff013e0ffc07783f0007787effc73fdfffff0fbe7f0000e0ff010000fc010000fe000000000000010000000398ff0007ffff070cf0ff0f98ffff0ff0f1ff07e3ff0300fffc0000f0bf010080bf010000fe000000000000010000000300000006ff03001c000e00f80f0c00f801060038ff03003f7c000030fc010000fc010000fe00000000000001000000030000008eff0300bccf0700fe000700bfff07008eff01000f000000000000000010000000000000000000000100000003000000070000000fff010083ff010081ff0100030000000300000000000000000000000000000000000000010000000100000003000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+--- !u!114 &6811677877618209561
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1317306537682800}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5064fdc1fe4fc745b2dd2f48eb637dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  collectibleType: 1
+  renewal: 0
+  amount: 5
+  regrowTime: 150
+  stumpPrefab: {fileID: 1036558576335800, guid: 61c08079e8fb67f42bcd818760cf1c76, type: 3}
+--- !u!136 &7335399627052389342
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1317306537682800}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.3359381
+  m_Height: 1.3385428
+  m_Direction: 1
+  m_Center: {x: 0, y: 0.3333333, z: -0.00000062584877}

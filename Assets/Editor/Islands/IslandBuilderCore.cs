@@ -67,7 +67,7 @@ public static partial class IslandBuilder
     static readonly Dictionary<string, Vector3> sizeCache = new Dictionary<string, Vector3>();
     static readonly HashSet<string> missing = new HashSet<string>();
     static int spawned;
-    static readonly int[] collectibleCount = new int[5];
+    static readonly int[] collectibleCount = new int[System.Enum.GetValues(typeof(CollectibleType)).Length];
 
     // =====================================================================
     // Build lifecycle
@@ -434,7 +434,7 @@ public static partial class IslandBuilder
     // =====================================================================
     // Terrain
     // =====================================================================
-    static void BuildTerrain(Transform root)
+    static void BuildTerrain(Transform root, System.Func<int, int, Use, string> surfaceCube = null)
     {
         Transform terrain = Group(root, "Terrain");
         Transform surface = Group(terrain, "Surface");
@@ -449,7 +449,7 @@ public static partial class IslandBuilder
                     int t = Top(i, j);
                     Use u = GetUse(i, j);
                     if (u != Use.Field)
-                        SpawnCube(TopCube(i, j, u), surface, i, j, t);
+                        SpawnCube(surfaceCube?.Invoke(i, j, u) ?? TopCube(i, j, u), surface, i, j, t);
 
                     for (int L = t - 1; L >= bottomLayer; L--)
                     {
@@ -573,7 +573,7 @@ public static partial class IslandBuilder
     // =====================================================================
     // Vegetation + free-roaming collectibles
     // =====================================================================
-    static void BuildVegetationAndCollectibles(Transform root, RectInt grove, float treeMul, float collectMul)
+    static void BuildVegetationAndCollectibles(Transform root, RectInt grove, float treeMul, float collectMul, System.Func<int, int, string> treePrefab = null)
     {
         Transform veg = Group(root, "Vegetation");
         Transform trees = Group(veg, "Trees");
@@ -599,7 +599,7 @@ public static partial class IslandBuilder
                 if (rng.NextDouble() >= chance || HasNeighbor(treeCells, i, j)) continue;
 
                 string tp = rng.NextDouble() < 0.8 ? PlantDir + Pick(Trees) + ".prefab" : MedDir + Pick(MedievalTrees) + ".prefab";
-                Spawn(tp, trees, CellPos(i, j, Surface(0)) + Jitter(0.15f), rng.Next(360), Range(0.9f, 1.4f));
+                Spawn(treePrefab?.Invoke(i, j) ?? tp, trees, CellPos(i, j, Surface(0)) + Jitter(0.15f), rng.Next(360), Range(0.9f, 1.4f));
                 treeCells.Add(new Vector2Int(i, j));
                 Occupy(i, j);
             }
@@ -844,3 +844,4 @@ public static partial class IslandBuilder
     static float Range(float a, float b) => a + (float)rng.NextDouble() * (b - a);
     static Vector3 Jitter(float r) => new Vector3(Range(-r, r), 0f, Range(-r, r));
 }
+
