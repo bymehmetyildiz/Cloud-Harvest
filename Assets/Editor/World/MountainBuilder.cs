@@ -7,17 +7,17 @@ using UnityEngine.Rendering;
 using UnityEngine.SceneManagement;
 
 /// <summary>
-/// Dünyanın çevresine ve adalar arasındaki geniş boşluklara karlı dağlar dizer.
+/// Dünyanın çevresine karlı dağlar, ana adaların yakınına da küçük yüzen adacıklar dizer.
 /// Doku yok: az üçgenli birkaç dağ modeli farklı boy ve açılarla tekrar kullanılır.
-/// Oyun kamerası aşağı baktığı için alçak zirveler ada kıyısına yakın, yüksek dağlar arkada durur.
+/// Adacıklar "Beautify World" ile üretilen adacıkların kopyalarıdır (birkaç prefab, farklı boy ve açı).
 /// Collider yoktur; oyuncu zaten ada kenarındaki bariyerleri geçemez.
 /// </summary>
 public static class MountainBuilder
 {
     public const string RootName = "World_Mountains";
     const string Dir = "Assets/World/Mountains";
-    const string MeshPath = Dir + "/Mountains.asset", MatPath = Dir + "/Mountain.mat";
-    const int Seed = 4127, ShapeCount = 6, Margin = 120;
+    const string MeshPath = Dir + "/Mountains.asset", MatPath = Dir + "/Mountain.mat", IsletMeshPath = Dir + "/IsletMeshes.asset";
+    const int Seed = 4127, ShapeCount = 6, IsletShapes = 10, IsletCount = 95, Margin = 120;
     const float CloudLevel = -2.6f, Bury = 2.2f; // etekler bulut denizinin altında kalır
 
     struct Ring
@@ -31,8 +31,7 @@ public static class MountainBuilder
     static readonly Ring[] Rings =
     {
         new Ring { name = "Far",  minGap = 42, maxGap = 100, minRadius = 24, maxRadius = 36, minPeak = 18, maxPeak = 40, spacing = 0.58f, attempts = 5000 },
-        new Ring { name = "Mid",  minGap = 17, maxGap = 42,  minRadius = 11, maxRadius = 17, minPeak = 5,  maxPeak = 13, spacing = 0.56f, attempts = 5000 },
-        new Ring { name = "Near", minGap = 4.5f, maxGap = 19, minRadius = 3.6f, maxRadius = 8, minPeak = 0, maxPeak = 4, spacing = 0.52f, attempts = 25000 },
+        new Ring { name = "Mid",  minGap = 27, maxGap = 44,  minRadius = 14, maxRadius = 20, minPeak = 7,  maxPeak = 15, spacing = 0.56f, attempts = 5000 },
     };
 
     [MenuItem("Cloud Harvest/World/Add Mountains")]
@@ -41,7 +40,7 @@ public static class MountainBuilder
         if (EditorApplication.isPlayingOrWillChangePlaymode) return;
         int count = Build();
         EditorUtility.DisplayDialog("Dağlar", count > 0
-            ? $"{count} dağ yerleştirildi.\n\nGeri almak için Ctrl+Z, saklamak için Ctrl+S."
+            ? $"{count} dağ ve adacık yerleştirildi.\n\nGeri almak için Ctrl+Z, saklamak için Ctrl+S."
             : "Dağlar yerleştirilemedi, ayrıntı Console penceresinde.", "Tamam");
     }
 
@@ -105,18 +104,131 @@ public static class MountainBuilder
                 placed.Add(new Vector3(at.x, at.y, radius));
             }
         }
+        int islets = PlaceIslets(root.transform, gap, origin, placed, random);
         AssetDatabase.SaveAssetIfDirty(material);
         Undo.RegisterCreatedObjectUndo(root, "Add mountains");
         EditorSceneManager.MarkSceneDirty(root.scene);
-        Debug.Log($"[Mountains] {placed.Count} dağ, {root.GetComponentsInChildren<MeshFilter>().Sum(f => (int)f.sharedMesh.GetIndexCount(0) / 3)} üçgen: " +
+        Debug.Log($"[Mountains] {placed.Count - islets} dağ, {islets} adacık, {root.GetComponentsInChildren<MeshFilter>().Sum(f => (int)f.sharedMesh.GetIndexCount(0) / 3)} üçgen: " +
                   string.Join(", ", root.transform.Cast<Transform>().Select(t => $"{t.name}={t.childCount}")));
         return placed.Count;
     }
 
+    // ------------------------------------------------------------------ adacıklar
+
+    static int PlaceIslets(Transform root, float[,] gap, Vector2Int origin, List<Vector3> placed, System.Random random)
+    {
+        var scenery = GameObject.Find(WorldBeautifier.RootName);
+        Transform source = scenery ? scenery.transform.Find("Islets") : null;
+        var templates = source ? BuildIsletPrefabs(source) : new List<(GameObject prefab, float radius, float top)>();
+        if (templates.Count == 0)
+        {
+            Debug.LogWarning("[Mountains] Kopyalanacak adacık yok; önce Beautify World çalıştırılmalı.");
+            return 0;
+        }
+        float Range(float a, float b) => a + (float)random.NextDouble() * (b - a);
+        // Dağlar eteklerinden, bulutlar kenarlarından iç içe geçebilir; adacıklar birbirinden ayrı durur
+        var blockers = placed.Select(m => new Vector3(m.x, m.y, m.z * 0.8f)).ToList();
+        Transform clouds = scenery.transform.Find("Clouds");
+        if (clouds)
+            foreach (var r in clouds.GetComponentsInChildren<Renderer>())
+                blockers.Add(new Vector3(r.bounds.center.x, r.bounds.center.z, Mathf.Max(r.bounds.extents.x, r.bounds.extents.z) * 0.7f - 1.2f));
+
+        var parent = new GameObject("Islets").transform;
+        parent.SetParent(root, false);
+        BuildGapMap(out float[,] shore, out Vector2Int shoreOrigin, true);
+        int width = gap.GetLength(0), depth = gap.GetLength(1), count = 0;
+        for (int i = 0; i < 90000 && count < IsletCount; i++)
+        {
+            int gx = random.Next(width), gz = random.Next(depth);
+            var (prefab, baseRadius, baseTop) = templates[random.Next(templates.Count)];
+            float g = gap[gx, gz], scale = Range(0.55f, 1.2f), radius = baseRadius * scale;
+            if (g > 26f || g < radius + 1.8f) continue;
+            // Önce oyun kamerasının gördüğü kıyı şeridi (ana adalara 15 m), kalanlar daha dışarıya
+            int sx = Mathf.Clamp(gx + origin.x - shoreOrigin.x, 0, shore.GetLength(0) - 1), sz = Mathf.Clamp(gz + origin.y - shoreOrigin.y, 0, shore.GetLength(1) - 1);
+            if (count < IsletCount * 0.7f && i < 60000 && shore[sx, sz] > 15f) continue;
+            float y = Range(-1.7f, 0.5f);
+            // Yanındaki adada duran oyuncunun önünü kapatmasın
+            if (y + baseTop * scale > g * 0.6f) continue;
+            var at = new Vector2(origin.x + gx + 0.5f, origin.y + gz + 0.5f);
+            if (blockers.Any(o => Vector2.Distance(at, new Vector2(o.x, o.y)) < radius + o.z + 1.5f)) continue;
+
+            var go = (GameObject)PrefabUtility.InstantiatePrefab(prefab, parent);
+            go.transform.SetPositionAndRotation(new Vector3(at.x, y, at.y), Quaternion.Euler(0, random.Next(360), 0));
+            go.transform.localScale = Vector3.one * scale;
+            blockers.Add(new Vector3(at.x, at.y, radius));
+            placed.Add(new Vector3(at.x, at.y, radius));
+            count++;
+        }
+        return count;
+    }
+
+    /// <summary>Sahnedeki küçük adacıklardan kalıp prefablar; pivot çim yüzeyinin ortasında.</summary>
+    static List<(GameObject prefab, float radius, float top)> BuildIsletPrefabs(Transform source)
+    {
+        var result = new List<(GameObject, float, float)>();
+        var candidates = source.Cast<Transform>()
+            .Select(t => (t, filter: t.GetComponent<MeshFilter>()))
+            .Where(c => c.filter && c.filter.sharedMesh && c.t.GetComponent<Renderer>().bounds.extents.x < 6f)
+            .OrderBy(c => c.filter.sharedMesh.bounds.size.x).ToList();
+        int shapes = Mathf.Min(IsletShapes, candidates.Count);
+        for (int i = 0; i < shapes; i++)
+        {
+            var (original, filter) = candidates[i * candidates.Count / shapes]; // küçükten büyüğe eşit aralıkla
+            Bounds body = original.GetComponent<Renderer>().bounds;
+            // Kenardaki çim yüksekliği: gövdenin en geniş yerindeki noktaların en üstü
+            float grass = filter.sharedMesh.vertices.Select(original.TransformPoint)
+                .Where(v => new Vector2(v.x - body.center.x, v.z - body.center.z).magnitude > body.extents.x * 0.7f).Max(v => v.y);
+
+            var go = new GameObject("Islet_" + (i + 1));
+            go.transform.position = new Vector3(body.center.x, grass, body.center.z);
+            var copy = Object.Instantiate(original.gameObject, original.position, original.rotation, go.transform);
+            copy.name = "Body";
+            Object.DestroyImmediate(copy.GetComponent<CloudDrift>());
+            // Yalnızca manzara: toplanmaz, çarpılmaz
+            foreach (var c in copy.GetComponentsInChildren<Collectible>(true)) Object.DestroyImmediate(c);
+            foreach (var c in copy.GetComponentsInChildren<FadeWhenBlocking>(true)) Object.DestroyImmediate(c);
+            foreach (var c in copy.GetComponentsInChildren<Collider>(true)) Object.DestroyImmediate(c);
+            foreach (var t in copy.GetComponentsInChildren<Transform>(true)) GameObjectUtility.SetStaticEditorFlags(t.gameObject, 0);
+            var drift = go.AddComponent<CloudDrift>();
+            drift.sway = Vector3.zero;
+            drift.bobHeight = 0.1f;
+
+            // Beautify World kendi mesh'lerini silip yenilediği için gövde ayrıca saklanır
+            copy.GetComponent<MeshFilter>().sharedMesh = SaveMesh(IsletMeshPath, i, "IsletMeshes", "Islet_", m =>
+            {
+                m.Clear();
+                m.indexFormat = filter.sharedMesh.indexFormat;
+                m.CombineMeshes(new[] { new CombineInstance { mesh = filter.sharedMesh } }, true, false);
+            });
+            float top = go.GetComponentsInChildren<Renderer>().Max(r => r.bounds.max.y) - grass;
+            go.transform.position = Vector3.zero;
+            var prefab = PrefabUtility.SaveAsPrefabAsset(go, $"{Dir}/Islet_{i + 1}.prefab");
+            Object.DestroyImmediate(go);
+            result.Add((prefab, Mathf.Max(body.extents.x, body.extents.z), top));
+        }
+        AssetDatabase.SaveAssetIfDirty(AssetDatabase.LoadMainAssetAtPath(IsletMeshPath));
+        return result;
+    }
+
+    /// <summary>Mesh'i dosyada günceller, yoksa ekler. Unity ilk (ana) modele dosyanın adını verir.</summary>
+    static Mesh SaveMesh(string path, int index, string mainName, string prefix, System.Action<Mesh> fill)
+    {
+        string name = index == 0 ? mainName : prefix + (index + 1);
+        var mesh = AssetDatabase.LoadAllAssetsAtPath(path).OfType<Mesh>().FirstOrDefault(m => m.name == name);
+        bool isNew = !mesh;
+        if (isNew) mesh = new Mesh();
+        fill(mesh);
+        mesh.name = name;
+        if (!isNew) EditorUtility.SetDirty(mesh);
+        else if (index > 0) AssetDatabase.AddObjectToAsset(mesh, path);
+        else AssetDatabase.CreateAsset(mesh, path);
+        return mesh;
+    }
+
     // ------------------------------------------------------------------ boş alan haritası
 
-    /// <summary>Her 1 m'lik hücrenin en yakın ada, köprü, ray veya adacığa uzaklığı.</summary>
-    static bool BuildGapMap(out float[,] gap, out Vector2Int origin)
+    /// <summary>Her 1 m'lik hücrenin en yakın ada, köprü, ray veya adacığa uzaklığı. mainOnly: süs adacıkları sayılmaz.</summary>
+    static bool BuildGapMap(out float[,] gap, out Vector2Int origin, bool mainOnly = false)
     {
         var used = new HashSet<Vector2Int>();
         void Fill(Vector3 min, Vector3 max)
@@ -128,6 +240,7 @@ public static class MountainBuilder
         foreach (var root in SceneManager.GetActiveScene().GetRootGameObjects())
         {
             if (root.name == RootName || root.name == "SeaEnvironmentStylized" || root.name == "Player") continue;
+            if (mainOnly && root.name == WorldBeautifier.RootName) continue;
             foreach (var r in root.GetComponentsInChildren<MeshRenderer>(false))
             {
                 Bounds b = r.bounds;
@@ -188,18 +301,11 @@ public static class MountainBuilder
     /// <summary>Birim dağlar (yarıçap 1, yükseklik 1); hepsi tek dosyada.</summary>
     static Mesh[] BuildShapes()
     {
-        var existing = AssetDatabase.LoadAllAssetsAtPath(MeshPath).OfType<Mesh>().ToDictionary(m => m.name);
         var shapes = new Mesh[ShapeCount];
         for (int i = 0; i < ShapeCount; i++)
         {
-            string name = i == 0 ? "Mountains" : "Mountain_" + (i + 1); // Unity ana modele dosyanın adını verir
-            bool isNew = !existing.TryGetValue(name, out Mesh mesh);
-            if (isNew) mesh = new Mesh { name = name };
-            Shape(mesh, new System.Random(Seed + i * 31));
-            if (!isNew) EditorUtility.SetDirty(mesh);
-            else if (AssetDatabase.LoadMainAssetAtPath(MeshPath)) AssetDatabase.AddObjectToAsset(mesh, MeshPath);
-            else AssetDatabase.CreateAsset(mesh, MeshPath);
-            shapes[i] = mesh;
+            var random = new System.Random(Seed + i * 31);
+            shapes[i] = SaveMesh(MeshPath, i, "Mountains", "Mountain_", m => Shape(m, random));
         }
         AssetDatabase.SaveAssetIfDirty(shapes[0]);
         return shapes;

@@ -19,8 +19,26 @@ public class GeneratedBuilding : MonoBehaviour
 
     public int Stage { get; private set; } = Complete;
 
+    public const int Ruined = -1;
+    GameObject ruin;
+
+    /// <summary>Yıkık hali gösterir; SetStage çağrılınca kalkar.</summary>
+    public void ShowRuin(Mesh mesh)
+    {
+        Transform whole = stages[Complete].transform;
+        ruin = new GameObject("Ruin", typeof(MeshFilter), typeof(MeshRenderer));
+        ruin.transform.SetParent(whole.parent, false);
+        ruin.transform.SetLocalPositionAndRotation(whole.localPosition, whole.localRotation);
+        ruin.transform.localScale = whole.localScale;
+        ruin.GetComponent<MeshFilter>().sharedMesh = mesh;
+        ruin.GetComponent<MeshRenderer>().sharedMaterials = whole.GetComponent<MeshRenderer>().sharedMaterials;
+        Stage = Ruined;
+        foreach (GameObject s in stages) if (s) s.SetActive(false);
+    }
+
     public void SetStage(int stage)
     {
+        if (ruin) Destroy(ruin);
         Stage = Mathf.Clamp(stage, 0, stages.Length - 1);
         for (int i = 0; i < stages.Length; i++) if (stages[i]) stages[i].SetActive(i == Stage);
     }

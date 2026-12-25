@@ -1,0 +1,91 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 579dd6bc3d5ac8e44b7c9d38b8a397a6, type: 3}
+  m_Name: GatherSettings
+  m_EditorClassIdentifier: 
+  range: 1.1
+  rules:
+  - type: 0
+    action: 0
+    hits: 3
+    item: {fileID: 4022009494331771520, guid: 01d3f5d3b4a1dab4f99f9d711d292aca, type: 3}
+    variants: []
+    hitEffect: {fileID: 5880797563127281583, guid: 265d3a5ba69981a4698ceabcedf368b0, type: 3}
+    hitEffectScale: 0.28
+    breakEffect: {fileID: 141433446842962269, guid: 9fe8f8b3288e45a44af36ff8aa04486e, type: 3}
+    breakEffectScale: 0.45
+  - type: 5
+    action: 0
+    hits: 4
+    item: {fileID: 5450963069146733563, guid: d5befac851edf5a4097540fa17a83cbd, type: 3}
+    variants: []
+    hitEffect: {fileID: 5880797563127281583, guid: 265d3a5ba69981a4698ceabcedf368b0, type: 3}
+    hitEffectScale: 0.28
+    breakEffect: {fileID: 141433446842962269, guid: 9fe8f8b3288e45a44af36ff8aa04486e, type: 3}
+    breakEffectScale: 0.45
+  - type: 3
+    action: 0
+    hits: 4
+    item: {fileID: 1544098187229949, guid: e72ead08beac6f7478c43ddc6b6386ba, type: 3}
+    variants: []
+    hitEffect: {fileID: 5880797563127281583, guid: 265d3a5ba69981a4698ceabcedf368b0, type: 3}
+    hitEffectScale: 0.28
+    breakEffect: {fileID: 9157105887711914197, guid: c4f829cb7dd4b864caf8832ec5b1ee55, type: 3}
+    breakEffectScale: 0.45
+  - type: 4
+    action: 0
+    hits: 5
+    item: {fileID: 2014095932081907070, guid: 3de5ee5ee213ced4e9fdba2dafa90b2b, type: 3}
+    variants:
+    - nameContains: Pink
+      item: {fileID: 3852210523114683088, guid: 9da8660e70b97604c91b62c8c182d3c1, type: 3}
+      hits: 5
+    hitEffect: {fileID: 5880797563127281583, guid: 265d3a5ba69981a4698ceabcedf368b0, type: 3}
+    hitEffectScale: 0.28
+    breakEffect: {fileID: 9157105887711914197, guid: c4f829cb7dd4b864caf8832ec5b1ee55, type: 3}
+    breakEffectScale: 0.45
+  - type: 1
+    action: 1
+    hits: 8
+    item: {fileID: 7843584196567922591, guid: 4cad0d51251bcc545a1543de4c4e5f46, type: 3}
+    variants:
+    - nameContains: Firewood_02
+      item: {fileID: 1239474821655047699, guid: 8f090977bbe9c2841b61162e3440ce53, type: 3}
+      hits: 4
+    - nameContains: Firewood
+      item: {fileID: 7843584196567922591, guid: 4cad0d51251bcc545a1543de4c4e5f46, type: 3}
+      hits: 6
+    hitEffect: {fileID: 2353600328335836179, guid: ceec7516237b4104b94300043ca39784, type: 3}
+    hitEffectScale: 0.32
+    breakEffect: {fileID: 141433446842962269, guid: 9fe8f8b3288e45a44af36ff8aa04486e, type: 3}
+    breakEffectScale: 0.45
+  - type: 2
+    action: 2
+    hits: 1
+    item: {fileID: 1215227504734234277, guid: db49c1ea6924a2b4c848251303c798f0, type: 3}
+    variants:
+    - nameContains: Yellow
+      item: {fileID: 4603957770027900852, guid: 554d31d47689de64aa948515bc63ee01, type: 3}
+      hits: 1
+    hitEffect: {fileID: 0}
+    hitEffectScale: 0
+    breakEffect: {fileID: 141433446842962269, guid: 9fe8f8b3288e45a44af36ff8aa04486e, type: 3}
+    breakEffectScale: 0.25
+  pickaxe: {fileID: 919132149155446097, guid: 6ab7a30695a1a1b4e91c69430aa107d1, type: 3}
+  saw: {fileID: 919132149155446097, guid: db29d950997618a4b8e6f44609b0bf97, type: 3}
+  sawRotation: {x: 0, y: 180, z: 0}
+  circle: {fileID: 21300000, guid: dbecd7f0d99b21c4797fbf24bb33b46a, type: 3}
+  ring: {fileID: 21300000, guid: 15e8f602e24ed1a43b4c70cd1daa8c77, type: 3}
+  bar: {fileID: 21300000, guid: 166794ffd09d30a4696e21fdee78bf16, type: 3}
+  tapIcon: {fileID: 21300000, guid: 3293bac80145ba24180114364ff53b0a, type: 3}
+  liftIcon: {fileID: 21300000, guid: d68c09fb698c98645b3b3b2e06556f5e, type: 3}
+  dropIcon: {fileID: 21300000, guid: e84000b9220204c4d88e3eb159f2266f, type: 3}

@@ -1,0 +1,246 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e02c224ae6fab4e45b30b6f8aea3af09, type: 3}
+  m_Name: RepairPlan
+  m_EditorClassIdentifier: 
+  startRepaired: 0
+  range: 1.8
+  sites:
+  - title: "Kamp K\xF6pr\xFCs\xFC"
+    path: Camping_Area/Bridge
+    cost:
+    - type: 1
+      amount: 2
+    - type: 0
+      amount: 1
+    ruin: {fileID: 0}
+  - title: "Tarla K\xF6pr\xFCs\xFC"
+    path: Farm_Island/Bridge_ToCentralIsland
+    cost:
+    - type: 1
+      amount: 2
+    - type: 0
+      amount: 1
+    ruin: {fileID: 0}
+  - title: "Orman K\xF6pr\xFCs\xFC"
+    path: Forest_Island/Bridge_ToCentralIsland
+    cost:
+    - type: 1
+      amount: 3
+    - type: 0
+      amount: 2
+    ruin: {fileID: 0}
+  - title: "Ticaret K\xF6pr\xFCs\xFC"
+    path: Trade_Island/Bridge_ToCentralIsland
+    cost:
+    - type: 1
+      amount: 3
+    - type: 0
+      amount: 2
+    ruin: {fileID: 0}
+  - title: "Tarla - Ticaret K\xF6pr\xFCs\xFC"
+    path: Trade_Island/Bridge_ToFarmIsland
+    cost:
+    - type: 1
+      amount: 3
+    - type: 0
+      amount: 1
+    ruin: {fileID: 0}
+  - title: "Ta\u015F Oca\u011F\u0131 K\xF6pr\xFCs\xFC"
+    path: Quarry_Island/Bridge_ToForest
+    cost:
+    - type: 1
+      amount: 4
+    - type: 0
+      amount: 2
+    ruin: {fileID: 0}
+  - title: "Kristal K\xF6pr\xFCs\xFC"
+    path: Crystal_Island/Bridge_ToQuarry
+    cost:
+    - type: 1
+      amount: 3
+    - type: 0
+      amount: 3
+    ruin: {fileID: 0}
+  - title: "Maden K\xF6pr\xFCs\xFC"
+    path: Mineral_Grove_Island/Bridge_ToCrystalIsland
+    cost:
+    - type: 1
+      amount: 4
+    - type: 0
+      amount: 3
+    ruin: {fileID: 0}
+  - title: Tarla Demiryolu
+    path: Trade_Island/RailBridge_ToFarmIsland
+    cost:
+    - type: 1
+      amount: 2
+    - type: 5
+      amount: 2
+    ruin: {fileID: 0}
+  - title: Orman Demiryolu
+    path: Forest_To_Trade_Railway/TimberViaduct
+    cost:
+    - type: 1
+      amount: 4
+    - type: 0
+      amount: 2
+    - type: 5
+      amount: 3
+    ruin: {fileID: 0}
+  - title: "Ta\u015F Oca\u011F\u0131 Demiryolu"
+    path: Quarry_Island/Branch_ToTrade
+    cost:
+    - type: 1
+      amount: 3
+    - type: 0
+      amount: 1
+    - type: 5
+      amount: 3
+    ruin: {fileID: 0}
+  - title: Kristal Demiryolu
+    path: Crystal_Island/RailBridge_ToQuarryLine
+    cost:
+    - type: 1
+      amount: 3
+    - type: 5
+      amount: 3
+    ruin: {fileID: 0}
+  - title: Maden Demiryolu
+    path: Mineral_Grove_Island/Railway_ToTradePier
+    cost:
+    - type: 1
+      amount: 3
+    - type: 5
+      amount: 3
+    ruin: {fileID: 0}
+  - title: "F\u0131r\u0131n"
+    path: Bakery
+    cost:
+    - type: 1
+      amount: 3
+    - type: 0
+      amount: 3
+    ruin: {fileID: 4300000, guid: 3eff042073088ba47b0b6be2f9d7a5bb, type: 2}
+  - title: Ev
+    path: Cottage_01
+    cost:
+    - type: 1
+      amount: 3
+    - type: 0
+      amount: 2
+    ruin: {fileID: 4300000, guid: 7aeef8a8abfd41f47b4ea5ea90752a83, type: 2}
+  - title: "\xC7iftlik Evi"
+    path: Farm_Island/Buildings/Farmhouse/Farmhouse_01
+    cost:
+    - type: 1
+      amount: 3
+    - type: 0
+      amount: 2
+    ruin: {fileID: 4300000, guid: 5604806314214c64e82dbe750e05133b, type: 2}
+  - title: "Yel De\u011Firmeni"
+    path: Farm_Island/Buildings/Granary/Windmill
+    cost:
+    - type: 1
+      amount: 4
+    - type: 0
+      amount: 3
+    ruin: {fileID: 4300000, guid: e296790e02fdd79459bd853cb2c8ceb2, type: 2}
+  - title: "Kereste At\xF6lyesi"
+    path: Forest_Island/Buildings/LumberMill/Lumber_Mill
+    cost:
+    - type: 1
+      amount: 4
+    - type: 0
+      amount: 2
+    ruin: {fileID: 4300000, guid: ff919f40738e7c04583e991bd3462b86, type: 2}
+  - title: "Kereste At\xF6lyesi"
+    path: Lumber_Mill
+    cost:
+    - type: 1
+      amount: 4
+    - type: 0
+      amount: 2
+    ruin: {fileID: 4300000, guid: ff919f40738e7c04583e991bd3462b86, type: 2}
+  - title: Ana Bina
+    path: MainHouse/Main_Hall
+    cost:
+    - type: 1
+      amount: 5
+    - type: 0
+      amount: 5
+    - type: 5
+      amount: 2
+    - type: 3
+      amount: 1
+    ruin: {fileID: 4300000, guid: 6eadaba2cd0a2634198266f9d746bfd9, type: 2}
+  - title: Pazar
+    path: Market_Hall
+    cost:
+    - type: 1
+      amount: 4
+    - type: 0
+      amount: 2
+    ruin: {fileID: 4300000, guid: f63c39aea25c9b541ad5ea4aee11de05, type: 2}
+  - title: "Ta\u015F At\xF6lyesi"
+    path: Quarry_Island/Stoneworks/Workshop/Stone_Workshop
+    cost:
+    - type: 1
+      amount: 2
+    - type: 0
+      amount: 4
+    ruin: {fileID: 4300000, guid: eb38e1f0b3470644c99d5bfe6dcad18f, type: 2}
+  - title: Demirci
+    path: Smithy
+    cost:
+    - type: 1
+      amount: 3
+    - type: 0
+      amount: 4
+    - type: 5
+      amount: 2
+    ruin: {fileID: 4300000, guid: 9226b0fd08c67f9438ad5369a33df8d1, type: 2}
+  - title: Pazar
+    path: Trade_Island/Buildings/Market/Market_Hall
+    cost:
+    - type: 1
+      amount: 4
+    - type: 0
+      amount: 2
+    ruin: {fileID: 4300000, guid: f63c39aea25c9b541ad5ea4aee11de05, type: 2}
+  - title: Depo
+    path: Trade_Island/Buildings/Warehouse/Warehouse_01
+    cost:
+    - type: 1
+      amount: 4
+    - type: 0
+      amount: 3
+    - type: 5
+      amount: 1
+    ruin: {fileID: 4300000, guid: 8f7fae6cd5a59dc4ea5771c638a3b769, type: 2}
+  icons:
+  - type: 0
+    sprite: {fileID: 21300000, guid: 5d213180ffef7074d9748b313c1b2d64, type: 3}
+  - type: 5
+    sprite: {fileID: 21300000, guid: 74d72928ff123ad439437352bad74a54, type: 3}
+  - type: 3
+    sprite: {fileID: 21300000, guid: 7188154f134a2794e811eaefe657485a, type: 3}
+  - type: 4
+    sprite: {fileID: 21300000, guid: 2027bb28ecf8b9d48a9d30c342d31167, type: 3}
+  - type: 1
+    sprite: {fileID: 21300000, guid: fc2cf5684fca04b408521ca0e2e4fa71, type: 3}
+  - type: 2
+    sprite: {fileID: 21300000, guid: 6fe706ec51a232d478a8172a69b36e5c, type: 3}
+  repairIcon: {fileID: 21300000, guid: 99d33b23b5f7edf4c8320d3fac3d55e6, type: 3}
+  hammer: {fileID: 919132149155446097, guid: 00908443b2f448f4283f854feee3b1f4, type: 3}
+  hammerRotation: {x: 0, y: 0, z: 0}
+  dust: {fileID: 141433446842962269, guid: 9fe8f8b3288e45a44af36ff8aa04486e, type: 3}

@@ -153,6 +153,7 @@ MonoBehaviour:
   amount: 5
   regrowTime: 150
   stumpPrefab: {fileID: 1036558576335800, guid: 61c08079e8fb67f42bcd818760cf1c76, type: 3}
+  harvestable: 0
 --- !u!136 &7335399627052389342
 CapsuleCollider:
   m_ObjectHideFlags: 0

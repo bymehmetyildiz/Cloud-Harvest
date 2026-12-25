@@ -30,6 +30,10 @@ public class Player : MonoBehaviour
     public PlayerLockPickState lockPickState;
     public PlayerPixaxeState pixaxeState;
     public PlayerWorkState workState;
+    public PlayerSawState sawState;
+
+    [HideInInspector]
+    public PlayerGathering gathering;
 
     private void Awake()
     {
@@ -38,6 +42,7 @@ public class Player : MonoBehaviour
         controls = new InputSystem_Actions();
         animator = GetComponentInChildren<Animator>();
         controller = GetComponent<CharacterController>();
+        if (!TryGetComponent(out gathering)) gathering = gameObject.AddComponent<PlayerGathering>();
 
         controls.Player.Move.performed += context => moveInput = context.ReadValue<Vector2>();
         controls.Player.Move.canceled += context => moveInput = Vector2.zero;
@@ -55,6 +60,7 @@ public class Player : MonoBehaviour
         lockPickState = new PlayerLockPickState(stateMachine, "Lockpick", controller, this);
         pixaxeState = new PlayerPixaxeState(stateMachine, "Pixaxe", controller, this);
         workState = new PlayerWorkState(stateMachine, "Work", controller, this);
+        sawState = new PlayerSawState(stateMachine, "Saw", controller, this);
     }
 
     void Start()
@@ -116,6 +122,15 @@ public class Player : MonoBehaviour
         );
 
         controller.Move(move * moveSpeed * Time.deltaTime);
+    }
+
+    /// <summary>Verilen noktaya yumuşakça döner.</summary>
+    public void Face(Vector3 point)
+    {
+        Vector3 d = point - transform.position;
+        d.y = 0;
+        if (d.sqrMagnitude > 0.0001f)
+            transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(d), 14f * Time.deltaTime);
     }
 
     public bool IsMoving()

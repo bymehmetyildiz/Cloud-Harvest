@@ -17,12 +17,18 @@ public class Collectible : MonoBehaviour
     public float regrowTime = 90f;
     [Tooltip("Ağaç kesilince yerinde kalan kütük. Doluysa kaynak fidandan büyüyerek döner.")]
     public GameObject stumpPrefab;
+    [Tooltip("Kapalıysa yalnızca manzaradır: buton çıkmaz, oyuncu ve işçi toplayamaz (çam olmayan ağaçlar).")]
+    public bool harvestable = true;
 
     public event Action<Collectible> Depleted;
     public event Action<Collectible> Regrown;
 
     public int Remaining { get; private set; }
-    public bool CanHarvest => isActiveAndEnabled && !scenery && (renewal == Renewal.Endless || Remaining > 0);
+    /// <summary>Can (1 = dolu). Yarım bırakılan işte kaldığı yerde durur.</summary>
+    public float Health { get; set; } = 1;
+    /// <summary>Çarpışma kutularının tamamı; ağaçta yalnızca gövde.</summary>
+    public Bounds Body { get; private set; }
+    public bool CanHarvest => isActiveAndEnabled && harvestable && !scenery && (renewal == Renewal.Endless || Remaining > 0);
 
     const float WallHeight = 2f;      // oyuncunun adım yüksekliğinden (0.3) çok yüksek: üstüne çıkılamaz
     const float StumpShare = 0.35f;   // sürenin bu kadarında kütük durur, kalanında fidan büyür
@@ -85,6 +91,27 @@ public class Collectible : MonoBehaviour
         return best;
     }
 
+    /// <summary>Türü ne olsun, kenarına range kadar yaklaşılmış en yakın kaynak; önde olan yeğlenir.</summary>
+    public static Collectible FindInReach(Vector3 from, Vector3 forward, float range)
+    {
+        Collectible best = null;
+        float bestScore = Mathf.Infinity;
+        foreach (Collectible c in all)
+        {
+            Vector3 to = c.transform.position - from;
+            if (Mathf.Abs(to.x) > 8 || Mathf.Abs(to.z) > 8 || Mathf.Abs(to.y) > 2 || !c.CanHarvest) continue;
+            Vector3 gap = c.EdgeTowards(from) - from;
+            gap.y = to.y = 0;
+            if (gap.magnitude > range) continue;
+            float score = gap.magnitude + Vector3.Angle(forward, to) / 180f * 0.5f;
+            if (score < bestScore) { bestScore = score; best = c; }
+        }
+        return best;
+    }
+
+    /// <summary>Kaynağın, verilen noktaya en yakın kenarı.</summary>
+    public Vector3 EdgeTowards(Vector3 from) => Body.ClosestPoint(new Vector3(from.x, Body.center.y, from.z));
+
     IEnumerator Regrow()
     {
         if (renderers == null) renderers = GetComponentsInChildren<Renderer>();
@@ -97,7 +124,7 @@ public class Collectible : MonoBehaviour
         float age = 0, hidden = regrowTime * (tree ? StumpShare : 1);
         while (age < hidden) { yield return null; age += Time.deltaTime * Speed(); }
         // Oyuncunun içinde ya da burnunun dibinde belirmesin
-        while (PlayerWithin(reach + (tree ? 0.6f : 3f))) yield return null;
+        while (PlayerWithin(reach + (tree ? 0.6f : 3f)) || (!tree && CarryItem.AnyWithin(transform.position, reach + 0.3f))) yield return null;
 
         if (stump) stump.SetActive(false);
         bool scalable = !renderers[0].isPartOfStaticBatch;
@@ -114,6 +141,7 @@ public class Collectible : MonoBehaviour
         }
         transform.localScale = fullScale;
         Remaining = Mathf.Max(1, amount);
+        Health = 1;
         Regrown?.Invoke(this);
     }
 
@@ -126,7 +154,7 @@ public class Collectible : MonoBehaviour
             int total = 0, empty = 0;
             foreach (Collectible c in all)
             {
-                if (c.collectibleType != collectibleType || (bool)c.stumpPrefab != (bool)stumpPrefab ||
+                if (!c.harvestable || c.collectibleType != collectibleType || (bool)c.stumpPrefab != (bool)stumpPrefab ||
                     (c.transform.position - transform.position).sqrMagnitude > 20f * 20f) continue;
                 total++;
                 if (c.renewal != Renewal.Endless && c.Remaining == 0) empty++;
@@ -169,6 +197,19 @@ public class Collectible : MonoBehaviour
             reach = Mathf.Max(reach, Mathf.Max(e.x, e.z));
             if (c is BoxCollider box) Raise(box);
         }
+        Body = ShapeBounds();
+    }
+
+    /// <summary>Yanlardan çarpışma kutusu, yukarıdan modelin gerçek tepesi (kutular duvar gibi yükseltilmiştir).</summary>
+    Bounds ShapeBounds()
+    {
+        var b = new Bounds(transform.position, Vector3.zero);
+        for (int i = 0; i < colliders.Length; i++)
+            if (i == 0) b = colliders[i].bounds; else b.Encapsulate(colliders[i].bounds);
+        float top = transform.position.y + 0.1f;
+        foreach (Renderer r in GetComponentsInChildren<Renderer>()) top = Mathf.Max(top, r.bounds.max.y);
+        b.SetMinMax(new Vector3(b.min.x, transform.position.y, b.min.z), new Vector3(b.max.x, top, b.max.z));
+        return b;
     }
 
     /// <summary>Bilerek kapatılmış çarpışmalar (ağaç dalları) kapalı kalır.</summary>
