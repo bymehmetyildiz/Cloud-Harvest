@@ -11,10 +11,14 @@ public class CarryItem : MonoBehaviour
     public int units = 1;
     [Tooltip("Sırayla üst üste dizilerek beliren parçalar (odunlar). Boşsa eşya tek parça belirir.")]
     public Transform[] pieces;
+    [Tooltip("Ticaret malıysa tüccarın verdiği altın")]
+    public int price;
     public float height = 0.4f;
     public float depth = 0.4f;
 
     public bool Ready { get; private set; }
+    /// <summary>Yığından ya da vagondan alınınca bir kez çağrılır.</summary>
+    public System.Action Taken;
 
     static readonly List<CarryItem> lying = new List<CarryItem>();
 
@@ -22,6 +26,9 @@ public class CarryItem : MonoBehaviour
     static void Clear() => lying.Clear();
 
     void OnDisable() => lying.Remove(this);
+
+    /// <summary>Yerde sahipsiz duranlar; yığındaki ve vagondaki mallar hattın kaydındadır.</summary>
+    public static IEnumerable<CarryItem> Loose { get { foreach (CarryItem i in lying) if (i.Taken == null) yield return i; } }
 
     /// <summary>Puf efektinin içinden belirir.</summary>
     public void Appear()
@@ -34,6 +41,60 @@ public class CarryItem : MonoBehaviour
     {
         lying.Remove(this);
         Ready = false;
+        transform.SetParent(null, true);
+        System.Action taken = Taken;
+        Taken = null;
+        taken?.Invoke();
+    }
+
+    /// <summary>Yerinde duran malı oyuncuya açar ya da kapatır.</summary>
+    public void Offer(bool on)
+    {
+        lying.Remove(this);
+        if (on) lying.Add(this);
+        Ready = on;
+    }
+
+    /// <summary>Elden, parent üzerindeki yerine kavisle atılır.</summary>
+    public void Toss(Transform parent, Vector3 to, bool offer)
+    {
+        transform.SetParent(parent, true);
+        StartCoroutine(TossRoutine(to, offer));
+    }
+
+    IEnumerator TossRoutine(Vector3 to, bool offer)
+    {
+        Vector3 from = transform.localPosition;
+        Quaternion turn = transform.localRotation;
+        for (float t = 0; t < 1; t += Time.deltaTime / 0.35f)
+        {
+            transform.localPosition = Vector3.Lerp(from, to, t) + Vector3.up * 0.45f * Mathf.Sin(t * Mathf.PI);
+            transform.localRotation = Quaternion.Slerp(turn, Quaternion.identity, t);
+            yield return null;
+        }
+        transform.localPosition = to;
+        transform.localRotation = Quaternion.identity;
+        if (offer) Offer(true);
+    }
+
+    /// <summary>Verilen noktaya uçup küçülerek kaybolur.</summary>
+    public void Vanish(Vector3 to)
+    {
+        lying.Remove(this);
+        Ready = false;
+        StartCoroutine(VanishRoutine(to));
+    }
+
+    IEnumerator VanishRoutine(Vector3 to)
+    {
+        Vector3 from = transform.position;
+        for (float t = 0; t < 1; t += Time.deltaTime / 0.35f)
+        {
+            transform.position = Vector3.Lerp(from, to, t) + Vector3.up * 0.3f * Mathf.Sin(t * Mathf.PI);
+            transform.localScale = Vector3.one * Mathf.Lerp(1, 0.2f, t);
+            yield return null;
+        }
+        Destroy(gameObject);
     }
 
     /// <summary>Elden yere, verilen noktaya bırakılır.</summary>

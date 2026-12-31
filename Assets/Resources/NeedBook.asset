@@ -1,0 +1,214 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07d9e1de78053874c964e22e19952ed5, type: 3}
+  m_Name: NeedBook
+  m_EditorClassIdentifier: 
+  needs:
+  - id: wheat
+    villager: {fileID: 6837834092925097443, guid: e63efc69aaf169341a57d825364d6c73, type: 3}
+    effect: 0
+    asks:
+    - item: 16
+      amount: 1
+      after: 
+      say:
+      - "Unum dibini buldu. Bah\xE7\u0131van yeni hasad\u0131 kald\u0131rm\u0131\u015F."
+      - "\xC7uval\u0131 bah\xE7enin kenar\u0131ndan al\u0131p bana getirir misin?"
+    first: 150
+    every: 200
+    patience: 210
+    coins: 8
+    call: "Bu\u011Fday hasad\u0131 haz\u0131r!\nF\u0131r\u0131nc\u0131 un bekliyor."
+    warn: "F\u0131r\u0131nc\u0131n\u0131n unu bitiyor!"
+    late: "Un bitti, k\xF6y ekmeksiz kald\u0131!\nHerkes yava\u015F \xE7al\u0131\u015F\u0131yor."
+    thanks: "F\u0131r\u0131n yeniden t\xFCt\xFCyor!"
+  - id: lumber
+    villager: {fileID: 107780216675930166, guid: cd9ea902ea311fe40b9abb2478613762, type: 3}
+    effect: 4
+    asks:
+    - item: 1
+      amount: 3
+      after: 
+      say:
+      - "Akl\u0131mda k\xF6y i\xE7in g\xFCzel bir \u015Fey var ama odunum kalmad\u0131."
+      - "Bana 3 odun getirirsen hemen ba\u015Flar\u0131m."
+    first: 70
+    every: 230
+    patience: 210
+    coins: 6
+    call: "Mobilyac\u0131n\u0131n odunu bitti!"
+    warn: "Mobilyac\u0131n\u0131n testeresi susmak \xFCzere!"
+    late: "Testere sustu, mobilyac\u0131 bo\u015F oturuyor!"
+    thanks: "Testere yeniden d\xF6n\xFCyor!"
+  - id: field
+    villager: {fileID: 4339144732558912441, guid: 9896dd927da83fb48a02fb803dbf5f4e, type: 3}
+    effect: 1
+    asks:
+    - item: 8
+      amount: 2
+      after: 
+      say:
+      - "G\xFCne\u015F bu ara pek yak\u0131yor, toprak \xE7atlad\u0131."
+      - Kuyudan 2 kova su getirirsen ekin kendine gelir.
+    - item: 7
+      amount: 1
+      after: Farm_Island/Buildings/Granary/Windmill
+      say:
+      - Seyrelen yerlere yeniden ekmem gerek.
+      - "Yel de\u011Firmeninde ay\u0131klanm\u0131\u015F tohum olacak, bir \xE7uval
+        getirir misin?"
+    first: 45
+    every: 270
+    patience: 210
+    coins: 5
+    call: "\xC7ift\xE7i seni \xE7a\u011F\u0131r\u0131yor!"
+    warn: "Ekinler sararmaya ba\u015Flad\u0131!"
+    late: Tarlalar kurudu, hasat durdu!
+    thanks: "Ekinler yeniden canland\u0131!"
+  - id: market
+    villager: {fileID: 629005292006294581, guid: 092a50a61c6f1ea4c90d93b1c5387274, type: 3}
+    effect: 2
+    asks:
+    - item: 12
+      amount: 1
+      after: 
+      say:
+      - "Son karpuzu da satt\u0131m, tezg\xE2h bo\u015Fal\u0131yor."
+      - "Bah\xE7\u0131van yeni hasad\u0131 kald\u0131rm\u0131\u015F. Kasay\u0131
+        bana getirir misin?"
+    first: 170
+    every: 220
+    patience: 230
+    coins: 12
+    call: "Sebze hasad\u0131 haz\u0131r!\nPazarc\u0131 mal bekliyor."
+    warn: "Pazarda satacak sebze kalmad\u0131 say\u0131l\u0131r!"
+    late: "Pazar bo\u015F kald\u0131!\nT\xFCccar mallara daha az alt\u0131n veriyor."
+    thanks: "Tezg\xE2hlar doldu, pazar \u015Fenlendi!"
+  startMood: 40
+  gain: 10
+  drain: 4
+  low: 30
+  high: 75
+  lowText: "K\xF6yl\xFCler mutsuz! \u0130\u015F\xE7iler y\xFCk ta\u015F\u0131may\u0131
+    b\u0131rakt\u0131."
+  lowOver: "K\xF6y\xFCn y\xFCz\xFC biraz g\xFCld\xFC.\n\u0130\u015F\xE7iler yeniden
+    \xE7al\u0131\u015F\u0131yor."
+  highText: "K\xF6y ne\u015Fe i\xE7inde!\nHerkes daha h\u0131zl\u0131 \xE7al\u0131\u015F\u0131yor."
+  lowChat:
+  - "Sokaklar pek sessiz... Kimsenin \u015Fark\u0131 s\xF6yleyesi yok."
+  - "B\xF6yle giderse gidip ba\u015Fka ada arayaca\u011F\u0131z."
+  - "Eskiden ak\u015Famlar\u0131 meydanda toplan\u0131rd\u0131k."
+  gardenRoot: Village_Garden
+  beds:
+  - {x: -19, y: 1, z: 24}
+  - {x: -14, y: 1, z: 24}
+  crops:
+  - {fileID: 1317533694040268, guid: 4999e26f19486504faede8e224b29155, type: 3}
+  - {fileID: 1787648884094228, guid: b6dd4f3a4125fde4991ce290a0ff65b9, type: 3}
+  - {fileID: 1099633934749646, guid: 39972c1dd23830e4d90ec251feb904d1, type: 3}
+  - {fileID: 1787648884094228, guid: b6dd4f3a4125fde4991ce290a0ff65b9, type: 3}
+  growSeconds: 75
+  harvest: 2
+  vegetable: {fileID: 4511642270659579474, guid: 2f8c8c57337836b4285d391c338ce7c8, type: 3}
+  mill: Farm_Island/Buildings/Granary/Windmill
+  hireMood: 90
+  hireAfter: Cottage_01
+  hireWait: "Ada halk\u0131n\u0131n \xF6nce bir evi olmal\u0131"
+  helperGain: 4
+  hireText: "K\xF6y\xFCn ne\u015Fesi dillere d\xFC\u015Ft\xFC!\nMeydandaki panoya
+    i\u015F arayanlar geldi."
+  keeperText: "Trenlerin sesi uzaklardan duyulmu\u015F!\nPanoda bir bak\u0131m ustas\u0131
+    i\u015F ar\u0131yor."
+  board: {fileID: 3207562491677839936, guid: 50f95827711c72b4ea6861dfef621819, type: 3}
+  boardAt: {x: -9.7, y: 1, z: 28.6}
+  boardYaw: 180
+  helpers:
+  - need: lumber
+    also: []
+    title: "Baltac\u0131"
+    duty: "Odun keser, at\xF6lyenin \xF6n\xFCne y\u0131\u011Far"
+    notYet: "Mobilyac\u0131 hen\xFCz i\u015Fe ba\u015Flamad\u0131"
+    villager: {fileID: 6754519719146143249, guid: a54801ff3286421489818da583e001e3, type: 3}
+    gets: 01000000
+    garden: 0
+    cuts: 1
+    trains: 0
+    after: 0
+    rest: {x: 8.6, y: 1, z: 41.4}
+    seconds: 5
+    cost: 30
+    wage: 3
+  - need: field
+    also:
+    - wheat
+    - market
+    title: "Su ta\u015F\u0131y\u0131c\u0131"
+    duty: "Tarlaya su, k\xF6ye hasat ta\u015F\u0131r"
+    notYet: "\xC7ift\xE7i hen\xFCz k\xF6yde de\u011Fil"
+    villager: {fileID: 6372341491315042180, guid: de5fb5b7f669b81489c1eaf6955f832b, type: 3}
+    gets: 0800000007000000100000000c000000
+    garden: 0
+    cuts: 0
+    trains: 0
+    after: 0
+    rest: {x: -6.8, y: 1, z: 32.8}
+    seconds: 5
+    cost: 40
+    wage: 4
+  - need: train
+    also: []
+    title: "Bak\u0131m ustas\u0131"
+    duty: "Trenlerin bak\u0131m\u0131n\u0131 yapar"
+    notYet: "\xD6nce iki trene kendin bak\u0131m yap"
+    villager: {fileID: 7493720039985916629, guid: 9799e6f509cac2c4d87bb21c97f2b58e, type: 3}
+    gets: 
+    garden: 0
+    cuts: 0
+    trains: 1
+    after: 2
+    rest: {x: -6.5, y: 1, z: 47}
+    seconds: 5
+    cost: 120
+    wage: 8
+  pile: {fileID: 3798804522625685509, guid: b528e9e6b9eec8045ada693c7635dd48, type: 3}
+  pileAt: {x: 6.9, y: 1, z: 41.5}
+  pileYaw: 0
+  cutArea:
+    serializedVersion: 2
+    x: -28
+    y: 20
+    width: 41
+    height: 40
+  fellSeconds: 9
+  spare: 3
+  treesText: "Yerdeki odunlar bitti!\nBaltac\u0131 art\u0131k \xE7amlar\u0131 kesiyor."
+  icons:
+  - type: 0
+    sprite: {fileID: 21300000, guid: 5d213180ffef7074d9748b313c1b2d64, type: 3}
+  - type: 5
+    sprite: {fileID: 21300000, guid: 74d72928ff123ad439437352bad74a54, type: 3}
+  - type: 3
+    sprite: {fileID: 21300000, guid: 7188154f134a2794e811eaefe657485a, type: 3}
+  - type: 4
+    sprite: {fileID: 21300000, guid: 2027bb28ecf8b9d48a9d30c342d31167, type: 3}
+  - type: 1
+    sprite: {fileID: 21300000, guid: fc2cf5684fca04b408521ca0e2e4fa71, type: 3}
+  - type: 2
+    sprite: {fileID: 21300000, guid: 6fe706ec51a232d478a8172a69b36e5c, type: 3}
+  - type: 8
+    sprite: {fileID: 21300000, guid: c77c2c9405703c348abb1ed67e75ab25, type: 3}
+  - type: 7
+    sprite: {fileID: 21300000, guid: ef8de18d5c7ef154b9e566b3f31afb40, type: 3}
+  - type: 12
+    sprite: {fileID: 21300000, guid: 438a144ea8ad75c42a13124b81a7c7a0, type: 3}
+  - type: 16
+    sprite: {fileID: 21300000, guid: e4280d32058619d4fbee8992940e606d, type: 3}

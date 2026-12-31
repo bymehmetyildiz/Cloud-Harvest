@@ -8,7 +8,6 @@ public class RepairCard : MonoBehaviour
 
     RepairPlan plan;
     GatherSettings look;
-    Font font;
     Text title;
     RectTransform row;
     RepairSite shown;
@@ -27,8 +26,7 @@ public class RepairCard : MonoBehaviour
         var card = r.gameObject.AddComponent<RepairCard>();
         card.plan = plan;
         card.look = look;
-        card.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-        card.title = card.Label(r, 28, FontStyle.Bold);
+        card.title = Label(r, 28, FontStyle.Bold);
         card.title.rectTransform.anchorMin = new Vector2(0, 1);
         card.title.rectTransform.anchorMax = Vector2.one;
         card.title.rectTransform.pivot = new Vector2(0.5f, 1);
@@ -38,10 +36,10 @@ public class RepairCard : MonoBehaviour
         return card;
     }
 
-    Text Label(Transform parent, int size, FontStyle style)
+    public static Text Label(Transform parent, int size, FontStyle style)
     {
         var t = GatherUI.Box("Text", parent, Vector2.zero).gameObject.AddComponent<Text>();
-        t.font = font;
+        t.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
         t.fontSize = size;
         t.fontStyle = style;
         t.alignment = TextAnchor.MiddleCenter;

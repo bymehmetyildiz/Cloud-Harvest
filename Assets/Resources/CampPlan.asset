@@ -1,0 +1,74 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd8dac861b8f1e149a82b81eba57d1d0, type: 3}
+  m_Name: CampPlan
+  m_EditorClassIdentifier: 
+  skip: 0
+  startAt: {x: -11.3, y: 1, z: 4.9}
+  steps:
+  - "Y\u0131k\u0131k k\xF6pr\xFCy\xFC incele"
+  - "Kazmay\u0131 alman\u0131n bir yolunu bul"
+  - "Testereyi alman\u0131n bir yolunu bul"
+  - "\xC7ekici alman\u0131n bir yolunu bul"
+  - "K\xF6pr\xFCy\xFC onar"
+  bridge: Camping_Area/Bridge
+  field:
+  - ________......
+  - _____322.22.S.
+  - 22222O22.2B...
+  - 22___.........
+  - _____.........
+  fieldOrigin: {x: -18.5, y: 1, z: -4.5}
+  pathTop: {x: -12.5, y: 2, z: -1}
+  islets:
+  - {fileID: 2054099218893456548, guid: d176b55677b7a114dbb0f9476f2cf1b3, type: 3}
+  - {fileID: 6232228940835459043, guid: 1279825b826d6ec44a96e76364e8870e, type: 3}
+  - {fileID: 7569443604378895059, guid: 7fb80aee55f824148a5e69435b54f786, type: 3}
+  - {fileID: 4388839819590453738, guid: aa39c7eb88f08d2439b8834388645dc6, type: 3}
+  pickaxeLadder:
+    foot: {x: -18.842308, y: 2, z: -2.8699374}
+    outward: {x: 0.86701393, y: 0, z: -0.49828386}
+    top: 4.6
+  viewLadder:
+    foot: {x: 10.580124, y: 1, z: 7.362607}
+    outward: {x: -0.19996001, y: 0, z: -0.97980404}
+    top: 3.6
+  pickaxeChest: {x: -21.5, y: 4.6, z: -0.1}
+  sawChest: {x: 22.7, y: -2.2, z: 2.5}
+  viewChest: {x: 11.3, y: 3.6, z: 11.4}
+  lift: {x: 17.02, y: 1, z: 0.8}
+  liftDown: -2.2
+  scale: {fileID: 6763652308853690783, guid: 29ed7c247b9b0c246ab16389de196ac7, type: 3}
+  scaleAt: {x: -12.85, y: 1, z: -6.45}
+  torches:
+  - {x: 10.7, y: 1, z: 2.6}
+  - {x: 10.7, y: 1, z: -0.9}
+  - {x: 14.9, y: 1, z: 2.75}
+  - {x: 14.9, y: 1, z: -1.15}
+  boulders:
+  - {x: 6.3, y: 1, z: 1.9}
+  - {x: 8.2, y: 1, z: 1.6}
+  boulder: {fileID: 1630472749959984, guid: ce944ca9bdfd7ac47bff176274625957, type: 3}
+  crate: {fileID: 1589209150450030, guid: 85caf01f60c1309429d4a59f72973ce7, type: 3}
+  crateScale: 2
+  grass: {fileID: 1823785120789908, guid: 10f2abe45867ecb49bb5dcd301ab1a61, type: 3}
+  soil: {fileID: 1625891878042606, guid: f8c48c3a5cdd84940a6990fb29e68dc4, type: 3}
+  ladder: {fileID: 7607738777060408115, guid: ed517d5045d76924f94236f5641e6caf, type: 3}
+  leverHandle: {fileID: 5898079198282802736, guid: 54c8452e1f534e347beeeb5a8a421e2f, type: 3}
+  liftFrame: {fileID: 869234651383789661, guid: a8cecf6eedb78a54f9eeb92fcb6854e0, type: 3}
+  liftPlatform: {fileID: 6327545624324633108, guid: 342708fe5af0f2343b2a34699664a509, type: 3}
+  torch: {fileID: 3746908999403815064, guid: a9547dda32a012143aba5f7cfa998e88, type: 3}
+  chest: {fileID: 1969907981192740, guid: f488ee03453f85e4b97b2e7de91a8118, type: 3}
+  chestEmpty: {fileID: 1374798648735566, guid: ce8f872028207184aa63918b8e8a3bf7, type: 3}
+  climbIcon: {fileID: 21300000, guid: 63fc18b439aaa7942a50b3bfdee7e7e3, type: 3}
+  chestIcon: {fileID: 21300000, guid: a99c3a5ae1730854e930667cfdbef56c, type: 3}
+  leverIcon: {fileID: 21300000, guid: 6f80625ebcf3a734aa99eede40fbb326, type: 3}

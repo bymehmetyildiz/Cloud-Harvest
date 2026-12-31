@@ -87,7 +87,7 @@ public class GatherUI : MonoBehaviour
         return image;
     }
 
-    static Image RoundButton(RectTransform r, GatherSettings s, Sprite icon, Action click)
+    public static Image RoundButton(RectTransform r, GatherSettings s, Sprite icon, Action click)
     {
         RectTransform face = Box("Face", r, r.sizeDelta);
         Image back = Paint(face, s.circle, Dark);
@@ -161,7 +161,7 @@ public class GatherUI : MonoBehaviour
     }
 
     /// <summary>Dünya noktasını ekrana taşır, kenardan taşmasını önler.</summary>
-    void Place(RectTransform r, Camera cam, Vector3 at, float lift = 0, Vector2 size = default)
+    public void Place(RectTransform r, Camera cam, Vector3 at, float lift = 0, Vector2 size = default)
     {
         Vector3 p = cam.WorldToScreenPoint(at);
         float margin = cam.pixelHeight * 0.07f;
@@ -175,7 +175,7 @@ public class GatherUI : MonoBehaviour
     }
 
     /// <summary>Basıldığı anda çalışır: kamera kayarken buton parmağın altından kaçsa da dokunuş boşa gitmez.</summary>
-    class PressArea : MonoBehaviour, IPointerDownHandler
+    public class PressArea : MonoBehaviour, IPointerDownHandler
     {
         public Action Pressed;
         public void OnPointerDown(PointerEventData e)

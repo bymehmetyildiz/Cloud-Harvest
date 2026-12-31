@@ -1,0 +1,146 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7358591273165ae4e9f0a8165b2e1902, type: 3}
+  m_Name: MineBook
+  m_EditorClassIdentifier: 
+  mines:
+  - id: Quarry_Mine
+    title: "Ta\u015F Oca\u011F\u0131 Madeni"
+    door: {fileID: 5771330005977999926, guid: 9fb39ff25abfe484298977dc42fa8eb6, type: 3}
+    cave: {fileID: 3885611434836196588, guid: c0d90b1b6266ff946b29d76b9682f25e, type: 3}
+    doorAt: {x: -63.5, y: 1, z: 76.4}
+    doorYaw: 0
+    caveAt: {x: -260, y: 1, z: 0}
+    rooms:
+    - center: {x: 0, y: 12}
+      half: {x: 6.8, y: 5.5}
+      gate: {x: 0, y: 5}
+      waves:
+      - minions: 4
+        rogues: 0
+        warriors: 0
+        mages: 0
+      - minions: 4
+        rogues: 1
+        warriors: 0
+        mages: 0
+    - center: {x: 3, y: 27}
+      half: {x: 7.8, y: 6.5}
+      gate: {x: 2, y: 19}
+      waves:
+      - minions: 4
+        rogues: 2
+        warriors: 0
+        mages: 0
+      - minions: 4
+        rogues: 1
+        warriors: 1
+        mages: 0
+    - center: {x: 3, y: 45}
+      half: {x: 9.2, y: 8.5}
+      gate: {x: 3, y: 35}
+      waves: []
+    boss: {fileID: 3173368874360030052, guid: 958a881725c9cf244ae99faea5ec49dd, type: 3}
+    bossHealth: 45
+    coins: 150
+    gifts:
+    - gift: 0
+      text: "Golemin kiri\u015Fi arbaletine tak\u0131ld\u0131!\nArt\u0131k iki ok
+        birden at\u0131yorsun."
+    - gift: 2
+      text: "Kalbin g\xFC\xE7lendi!\nCan\u0131n bir artt\u0131."
+    trophy: {fileID: 4254521360690880155, guid: 135dc31746fc0394c8ea9019c4fec558, type: 3}
+    trophyText: "G\xF6\u011Fs\xFCnden s\xF6nmeyen bir k\xF6z d\xFC\u015Ft\xFC."
+  - id: Crystal_Mine
+    title: "Kristal Ma\u011Faras\u0131"
+    door: {fileID: 3508123752550835126, guid: 262896e7853d610418ac481a73e56da6, type: 3}
+    cave: {fileID: 5337592160269211696, guid: d89f52ea433870b4dad3a11cd35951fc, type: 3}
+    doorAt: {x: -53.6, y: 1, z: 108.2}
+    doorYaw: 0
+    caveAt: {x: -260, y: 1, z: 110}
+    rooms:
+    - center: {x: -1, y: 12.5}
+      half: {x: 7.2, y: 6}
+      gate: {x: 0, y: 5}
+      waves:
+      - minions: 5
+        rogues: 2
+        warriors: 0
+        mages: 0
+      - minions: 4
+        rogues: 1
+        warriors: 0
+        mages: 2
+    - center: {x: -4, y: 28}
+      half: {x: 7.6, y: 6}
+      gate: {x: -3, y: 20.2}
+      waves:
+      - minions: 4
+        rogues: 3
+        warriors: 0
+        mages: 1
+      - minions: 5
+        rogues: 0
+        warriors: 1
+        mages: 2
+    - center: {x: 1, y: 43}
+      half: {x: 8.2, y: 5.8}
+      gate: {x: -1, y: 35.6}
+      waves:
+      - minions: 5
+        rogues: 2
+        warriors: 1
+        mages: 1
+      - minions: 4
+        rogues: 2
+        warriors: 1
+        mages: 3
+    - center: {x: 1, y: 60.5}
+      half: {x: 9.4, y: 8.7}
+      gate: {x: 1, y: 50.3}
+      waves: []
+    boss: {fileID: 589432127203757502, guid: e9f134ee98737634ca09f412b7d5ede7, type: 3}
+    bossHealth: 90
+    coins: 300
+    gifts:
+    - gift: 1
+      text: "Cephanen kristalle bilendi!\nHer at\u0131\u015F\u0131n art\u0131k daha
+        sert."
+    - gift: 2
+      text: "Kalbin g\xFC\xE7lendi!\nCan\u0131n bir artt\u0131."
+    trophy: {fileID: 3746593081108430443, guid: 0448880ca87185245b152387c5a7abde, type: 3}
+    trophyText: "Asas\u0131ndan donmu\u015F bir g\xF6z d\xFC\u015Ft\xFC."
+  refill: 480
+  tougher: 0.25
+  richer: 0.2
+  minion: {fileID: 6724577246834004692, guid: 03ff4115dc398c64a829a0078ef0c567, type: 3}
+  rogue: {fileID: 8224883883364980837, guid: b38ce529281ad524081988266025a6a5, type: 3}
+  warrior: {fileID: 6330645147605440140, guid: 5759238205399d94781eb176b9b50057, type: 3}
+  mage: {fileID: 8379703852665813005, guid: dad40b87a3cbfdd45a493e1a7c8e78fa, type: 3}
+  gate: {fileID: 8154612473746420930, guid: 7c666c64709bc1745b2503c7c7be81c7, type: 3}
+  chest: {fileID: 1969907981192740, guid: f488ee03453f85e4b97b2e7de91a8118, type: 3}
+  chestOpen: {fileID: 1374798648735566, guid: ce8f872028207184aa63918b8e8a3bf7, type: 3}
+  slamEffect: {fileID: 3432958286849152088, guid: 87ee7299dd44ed747af24dbb91bcd33b, type: 3}
+  slamScale: 0.6
+  magicEffect: {fileID: 9157105887711914197, guid: c4f829cb7dd4b864caf8832ec5b1ee55, type: 3}
+  magicScale: 0.5
+  bossEffect: {fileID: 7226888052703040409, guid: 7ec363c8df426644ea85f8d6d570561c, type: 3}
+  bossScale: 1
+  rewardEffect: {fileID: 8791802859087666345, guid: ae07f2a45f14a82428409cfe410e6002, type: 3}
+  rewardScale: 0.7
+  enterIcon: {fileID: 21300000, guid: 3293bac80145ba24180114364ff53b0a, type: 3}
+  chestIcon: {fileID: 21300000, guid: a99c3a5ae1730854e930667cfdbef56c, type: 3}
+  sun: {r: 0.7, g: 0.8, b: 1, a: 1}
+  sunPower: 0.85
+  sky: {r: 0.36, g: 0.38, b: 0.5, a: 1}
+  side: {r: 0.27, g: 0.28, b: 0.38, a: 1}
+  ground: {r: 0.12, g: 0.12, b: 0.15, a: 1}

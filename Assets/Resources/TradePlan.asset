@@ -1,0 +1,128 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba71d75a4f1c90f4996f49b1efc40647, type: 3}
+  m_Name: TradePlan
+  m_EditorClassIdentifier: 
+  lines:
+  - title: Tarla
+    alert: "\xC7ift\xE7i: Hasat birikti, gel al!"
+    route: Farm_Island/WagonRoute_ToTradeIsland
+    arriveAfter: Farm_Island/Bridge_ToCentralIsland
+    rails:
+    - Trade_Island/RailBridge_ToFarmIsland
+    endGap: 0.2
+    producer: {fileID: 4339144732558912441, guid: 9896dd927da83fb48a02fb803dbf5f4e, type: 3}
+    work: {x: 27, y: 1, z: 26}
+    pile: {x: 35.4, y: 1, z: 32.8}
+    good: {fileID: 3039633016335582963, guid: 1347608847c1fe44fbd77fb32a7dda7a, type: 3}
+    icon: {fileID: 21300000, guid: 5e50a554bd4d9f94ca09079e8caa87b7, type: 3}
+    seconds: 10
+    hireLevel: 2
+    hireCost: 40
+  - title: Orman
+    alert: "Oduncu: Keresteler haz\u0131r!"
+    route: Forest_To_Trade_Railway/WagonRoute_ToTradePier
+    arriveAfter: Forest_Island/Bridge_ToCentralIsland
+    rails:
+    - Forest_To_Trade_Railway/TimberViaduct
+    endGap: 0.9
+    producer: {fileID: 5414901063792912570, guid: 4764e88f6ec800c4095048562750257b, type: 3}
+    work: {x: -46.3, y: 1, z: 36.3}
+    pile: {x: -46.6, y: 1, z: 38.8}
+    good: {fileID: 5596842289955280163, guid: c33c7061a59a4594b93d0f87d9c2dc4e, type: 3}
+    icon: {fileID: 21300000, guid: 08723fe0f2a764444985b75a9d8aac49, type: 3}
+    seconds: 14
+    hireLevel: 3
+    hireCost: 70
+  - title: "Ta\u015F Oca\u011F\u0131"
+    alert: "Madenci: Ta\u015Flar birikti!"
+    route: Quarry_Island/WagonRoute_QuarryToTrade
+    arriveAfter: Quarry_Island/Bridge_ToForest
+    rails:
+    - Quarry_Island/Branch_ToTrade
+    - Forest_To_Trade_Railway/TimberViaduct
+    endGap: 0.9
+    producer: {fileID: 8427231764061814006, guid: c63c9a65ca6089a4fba04591c0658afc, type: 3}
+    work: {x: -52, y: 1, z: 69.5}
+    pile: {x: -54.5, y: 1, z: 72.6}
+    good: {fileID: 649174189513053811, guid: 855c05414da0e9e42be87ed83d0a9bed, type: 3}
+    icon: {fileID: 21300000, guid: b96f871789a519c41bf040d21c1f0838, type: 3}
+    seconds: 15
+    hireLevel: 3
+    hireCost: 90
+  - title: Maden
+    alert: "Madenci: Cevher haz\u0131r!"
+    route: Mineral_Grove_Island/WagonRoute_MineralGroveToTrade
+    arriveAfter: Mineral_Grove_Island/Bridge_ToCrystalIsland
+    rails:
+    - Mineral_Grove_Island/Railway_ToTradePier
+    - Forest_To_Trade_Railway/TimberViaduct
+    endGap: 0.9
+    producer: {fileID: 8427231764061814006, guid: c63c9a65ca6089a4fba04591c0658afc, type: 3}
+    work: {x: -12.5, y: 1, z: 98}
+    pile: {x: -9.6, y: 1, z: 95.5}
+    good: {fileID: 3834719419475012088, guid: db038bafe2a3fc5479acb2901ba89c38, type: 3}
+    icon: {fileID: 21300000, guid: 4cd5ed305c2a13648842d73dc332eb60, type: 3}
+    seconds: 18
+    hireLevel: 4
+    hireCost: 120
+  - title: Kristal
+    alert: "Madenci: Kristaller parl\u0131yor, gel al!"
+    route: Crystal_Island/WagonRoute_CrystalToTrade
+    arriveAfter: Crystal_Island/Bridge_ToQuarry
+    rails:
+    - Crystal_Island/RailBridge_ToQuarryLine
+    - Quarry_Island/Branch_ToTrade
+    - Forest_To_Trade_Railway/TimberViaduct
+    endGap: 0.9
+    producer: {fileID: 8427231764061814006, guid: c63c9a65ca6089a4fba04591c0658afc, type: 3}
+    work: {x: -57.5, y: 1, z: 103}
+    pile: {x: -55.7, y: 1, z: 100.3}
+    good: {fileID: 5010575864247964212, guid: 8611f8034038d0345871c93b0ab4ad9b, type: 3}
+    icon: {fileID: 21300000, guid: f7b2aca305fce4a4c80e84eb751561fa, type: 3}
+    seconds: 20
+    hireLevel: 5
+    hireCost: 160
+  residents:
+  - villager: {fileID: 6837834092925097443, guid: e63efc69aaf169341a57d825364d6c73, type: 3}
+    arriveAfter: Bakery
+    work: {x: -18.2, y: 1, z: 29.9}
+    stroll: {x: -16.5, y: 1, z: 31.5}
+    yaw: 300
+  - villager: {fileID: 8501362063056066201, guid: 12dbb1cbc36019445a643deac0d3b1aa, type: 3}
+    arriveAfter: Smithy
+    work: {x: -9.8, y: 1, z: 51}
+    stroll: {x: -9.5, y: 1, z: 48.2}
+    yaw: 60
+  - villager: {fileID: 629005292006294581, guid: 092a50a61c6f1ea4c90d93b1c5387274, type: 3}
+    arriveAfter: Trade_Island/Buildings/Market/Market_Hall
+    work: {x: 30, y: 1, z: 54.3}
+    stroll: {x: 28.4, y: 1, z: 54.3}
+    yaw: 180
+  trader: {fileID: 1791005849560651060, guid: 7222e3fba74cb7e408334dd2d9fe1993, type: 3}
+  traderAfter:
+  - Trade_Island/Bridge_ToCentralIsland
+  - Trade_Island/Bridge_ToFarmIsland
+  porter: {fileID: 2003096539513072130, guid: 518886d6cdbf2b241ae25e1a887263e1, type: 3}
+  loco: {fileID: 8433034374612971947, guid: 50f25b186de8cbd49849a063a87c3a22, type: 3}
+  wagon: {fileID: 124630325089848785, guid: ed6cdc65197d49443855c5a5a1634eb0, type: 3}
+  trainSpeed: 7
+  levels: 0000000032000000960000004001000058020000e8030000
+  shipLevel: 0
+  ships:
+  - {fileID: 2453384967453235112, guid: 7b4f7ed53c2ff7449b7b7906add3f0bf, type: 3}
+  - {fileID: 2481787761446547171, guid: 431b84e35607b304091b42f2e9d67932, type: 3}
+  dock: {x: 22, y: 1, z: 73.4}
+  dockYaw: 90
+  shipEvery: 75
+  coin: {fileID: 21300000, guid: 6d82ab37be01d97418b3c59edf1e98ab, type: 3}
+  train: {fileID: 21300000, guid: ab98360574e23a54c984111a61b1e0ef, type: 3}

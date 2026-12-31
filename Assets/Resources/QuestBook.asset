@@ -1,0 +1,322 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: acc4b56539226f34dada61c345b25bed, type: 3}
+  m_Name: QuestBook
+  m_EditorClassIdentifier: 
+  elder: {fileID: 5496757870418790991, guid: c2d06fbd2082c0247a499ca7d2a64fae, type: 3}
+  position: {x: -4.8, y: 1, z: 28.1}
+  yaw: 195
+  quests:
+  - title: "F\u0131r\u0131n\u0131 tamir et"
+    ask:
+    - "Ho\u015F geldin! Ben bu k\xF6y\xFCn ya\u015Fl\u0131s\u0131y\u0131m. B\xFCy\xFCk
+      f\u0131rt\u0131na evlerimizi y\u0131kt\u0131, k\xF6pr\xFClerimizi kopard\u0131."
+    - "Tek ba\u015F\u0131ma yetemiyorum ama senin elin i\u015F tutuyor. F\u0131r\u0131ndan
+      ba\u015Flayal\u0131m: a\xE7 karn\u0131na k\xF6y kurulmaz."
+    - "Odun ve ta\u015F topla, f\u0131r\u0131na ta\u015F\u0131. Yan\u0131na var\u0131nca
+      ne gerekti\u011Fini g\xF6r\xFCrs\xFCn."
+    thanks: "Duvarlar\u0131 yine dimdik! F\u0131r\u0131nc\u0131m\u0131z da d\xF6nm\xFC\u015F...
+      Ama bacas\u0131 niye t\xFCtm\xFCyor? Bir konu\u015Fsan iyi olur."
+    goal: 0
+    sitePath: Bakery
+    item: 0
+    amount: 1
+  - title: "Tarla k\xF6pr\xFCs\xFCn\xFC tamir et"
+    ask:
+    - "Tarla Adas\u0131'na giden k\xF6pr\xFC kopuk. Onu onar\u0131rsan yeniden ekip
+      bi\xE7ebiliriz."
+    thanks: "Tarlalara yol a\xE7\u0131ld\u0131! Toprak bizi bekliyordu."
+    goal: 0
+    sitePath: Farm_Island/Bridge_ToCentralIsland
+    item: 0
+    amount: 1
+  - title: "Ya\u015Fl\u0131ya mantar getir"
+    ask:
+    - "K\xF6pr\xFCler, evler... A\xE7 karn\u0131na zor i\u015F. Bana 3 mantar getirir
+      misin? \xC7ay\u0131rda bolca var."
+    thanks: "Ne g\xFCzel mantarlar! Bu ak\u015Fam herkese \xE7orba var."
+    goal: 1
+    sitePath: 
+    item: 2
+    amount: 3
+  - title: "Mobilya at\xF6lyesini tamir et"
+    ask:
+    - "F\u0131rt\u0131nadan beri k\xF6yde oturacak bir sandalye bile kalmad\u0131."
+    - "Kuzeydeki mobilya at\xF6lyesini onar, ustas\u0131 duyunca geri d\xF6ner."
+    thanks: "Usta d\xF6nm\xFC\u015F! B\u0131rak yerle\u015Fsin, nas\u0131lsa sana
+      seslenir."
+    goal: 0
+    sitePath: Lumber_Mill
+    item: 0
+    amount: 1
+  - title: "Yel de\u011Firmenini tamir et"
+    ask:
+    - "Bu\u011Fday sarar\u0131nca onu \xF6\u011F\xFCtecek bir de\u011Firmen laz\u0131m.
+      Tarla Adas\u0131'ndaki yel de\u011Firmenini onar\u0131r m\u0131s\u0131n?"
+    thanks: "Kanatlar d\xF6n\xFCyor! Gen\xE7li\u011Fimde de b\xF6yle d\xF6nerdi."
+    goal: 0
+    sitePath: Farm_Island/Buildings/Granary/Windmill
+    item: 0
+    amount: 1
+  - title: "Ticaret k\xF6pr\xFCs\xFCn\xFC tamir et"
+    ask:
+    - "Eskiden Ticaret \u0130skelesi'ne her g\xFCn t\xFCccar gelirdi. K\xF6pr\xFCs\xFCn\xFC
+      onaral\u0131m, yine gelsinler."
+    thanks: "\u0130skele yeniden bizim! T\xFCccarlar yak\u0131nda u\u011Frar."
+    goal: 0
+    sitePath: Trade_Island/Bridge_ToCentralIsland
+    item: 0
+    amount: 1
+  - title: "F\u0131r\u0131n\u0131n bacas\u0131n\u0131 t\xFCtt\xFCr"
+    ask:
+    - "F\u0131r\u0131n\u0131n bacas\u0131na bak\u0131p duruyorum, t\xFCtece\u011Fi
+      g\xFCn\xFC bekliyorum."
+    - "F\u0131r\u0131nc\u0131yla bah\xE7\u0131van bir i\u015Fe kalk\u0131\u015Fm\u0131\u015F.
+      Onlara bir el ver."
+    thanks: "Ekmek kokusu meydana kadar geldi! K\xF6y art\u0131k ger\xE7ekten uyan\u0131yor."
+    goal: 14
+    sitePath: 
+    item: 0
+    amount: 1
+  - title: "Mobilyac\u0131ya ilk masas\u0131n\u0131 yapt\u0131r"
+    ask:
+    - "At\xF6lyenin testeresi h\xE2l\xE2 suskun, duyuyor musun?"
+    - "Mobilyac\u0131yla bir konu\u015F. \u0130lk masas\u0131 \xE7\u0131ks\u0131n
+      ki k\xF6y eve benzesin."
+    thanks: Ekmek var, masa var! Gerisi muhabbet.
+    goal: 15
+    sitePath: 
+    item: 0
+    amount: 1
+  - title: "K\xF6yl\xFClerin iste\u011Fini kar\u015F\u0131la"
+    ask:
+    - "K\xF6y canland\u0131, ama canl\u0131 k\xF6y\xFCn ihtiyac\u0131 bitmez."
+    - "F\u0131r\u0131nc\u0131 bu\u011Fday ister, mobilyac\u0131 odun, \xE7ift\xE7i
+      su... Sesleri \xE7\u0131kmadan bakarsan y\xFCzleri g\xFCler. Unutursan i\u015Fler
+      aksar."
+    - "\xD6nce ikisinin g\xF6nl\xFCn\xFC yap."
+    thanks: "Bak, meydandan g\xFCl\xFC\u015Fmeler geliyor! K\xF6y\xFCn y\xFCz\xFCn\xFC
+      hep b\xF6yle tut."
+    goal: 6
+    sitePath: 
+    item: 0
+    amount: 2
+  - title: Demirciyi tamir et
+    ask:
+    - "Mobilyac\u0131n\u0131n testeresi k\u0131r\u0131lm\u0131\u015F, sesi ta buraya
+      geldi."
+    - "Onu d\xF6vse d\xF6vse demircimiz d\xF6ver. Kuzeydeki demirci d\xFCkk\xE2n\u0131n\u0131
+      onar, ocak yeniden yans\u0131n."
+    thanks: "\xC7eki\xE7 sesi geri geldi! Bu sesi \xF6zlemi\u015Fim."
+    goal: 0
+    sitePath: Smithy
+    item: 0
+    amount: 1
+  - title: "Testereyi yeniden d\xF6nd\xFCr"
+    ask:
+    - "Ocak yand\u0131 ama testere h\xE2l\xE2 susuyor."
+    - "Demirciyle mobilyac\u0131n\u0131n aras\u0131n\u0131 sen bul."
+    thanks: "Bir yanda \xE7eki\xE7, bir yanda testere... K\xF6y\xFCn eski sesi bu
+      i\u015Fte!"
+    goal: 16
+    sitePath: 
+    item: 0
+    amount: 1
+  - title: Pazar yerini tamir et
+    ask:
+    - "Ekmek, masa, \xE7eki\xE7 sesi... K\xF6yde bir tek pazar eksik."
+    - "Ticaret Adas\u0131'ndaki pazar binas\u0131n\u0131 onar, pazarc\u0131m\u0131z
+      tezg\xE2h\u0131n\u0131 a\xE7s\u0131n."
+    thanks: "Pazar kuruldu! Bayraklar buradan bile g\xF6r\xFCn\xFCyor."
+    goal: 0
+    sitePath: Trade_Island/Buildings/Market/Market_Hall
+    item: 0
+    amount: 1
+  - title: "Pazar\u0131n tezg\xE2h\u0131n\u0131 doldur"
+    ask:
+    - "Pazarc\u0131 geldi ama tezg\xE2h\u0131 tamtak\u0131r."
+    - "Bir u\u011Fra yan\u0131na, g\xF6nl\xFCnden ne ge\xE7iyormu\u015F dinle."
+    thanks: "Karpuz ha! Ka\xE7 y\u0131ld\u0131r yememi\u015Ftim. K\xF6y art\u0131k
+      kendi kendini doyuruyor."
+    goal: 17
+    sitePath: 
+    item: 0
+    amount: 1
+  - title: "Ana binay\u0131 tamir et"
+    ask:
+    - "F\u0131r\u0131n t\xFCt\xFCyor, testere d\xF6n\xFCyor, pazar dolu. K\xF6y\xFCn
+      bir tek kalbi eksik."
+    - "O da Ana Bina. B\xFCy\xFCk i\u015Ftir; odun, ta\u015F ve demir ister. Bunu
+      ancak sen yapars\u0131n."
+    thanks: "\u015Euna bak... T\u0131pk\u0131 eski g\xFCnlerdeki gibi. K\xF6y\xFCn
+      kalbi yeniden at\u0131yor!"
+    goal: 0
+    sitePath: MainHouse/Main_Hall
+    item: 0
+    amount: 1
+  - title: Evi tamir et
+    ask:
+    - "Ana Bina ayakta ama ada halk\u0131 h\xE2l\xE2 \xE7at\u0131s\u0131z."
+    - "K\xF6pr\xFCden gelirken sa\u011Fdaki evi de aya\u011Fa kald\u0131ral\u0131m,
+      herkes yuvas\u0131na d\xF6ns\xFCn."
+    thanks: "Pencerede yeniden \u0131\u015F\u0131k yan\u0131yor. Art\u0131k herkesin
+      bir yuvas\u0131 var!"
+    goal: 0
+    sitePath: Cottage_01
+    item: 0
+    amount: 1
+  - title: "Panodan bir i\u015F\xE7i tut"
+    ask:
+    - "Herkes yuvas\u0131na d\xF6nd\xFC ama her i\u015Fe h\xE2l\xE2 sen ko\u015Fuyorsun."
+    - "Ne\u015Feli k\xF6ye i\u015F arayan da gelir. K\xF6y\xFCn y\xFCz\xFC g\xFCl\xFCyorsa
+      meydandaki panoya bir bak."
+    thanks: "Art\u0131k yaln\u0131z de\u011Filsin! \xDCcretini unutma da dar\u0131l\u0131p
+      oturmas\u0131n."
+    goal: 8
+    sitePath: 
+    item: 0
+    amount: 1
+  - title: Demirciden alet al
+    ask:
+    - "Demirci sana borcunu \xF6demek istiyor."
+    - "Elinden her alet gelir. Git bir konu\u015F, bakal\u0131m ne yapacak."
+    thanks: "Ne sa\u011Flam bir anahtar! Eskiden trenlerimizin makinisti de b\xF6yle
+      birini ta\u015F\u0131rd\u0131."
+    goal: 10
+    sitePath: 
+    item: 0
+    amount: 1
+  - title: "Tarla trenini \xE7al\u0131\u015Ft\u0131r"
+    ask:
+    - "F\u0131rt\u0131nadan \xF6nce trenlerin d\xFCd\xFC\u011F\xFC adadan adaya yank\u0131lan\u0131rd\u0131."
+    - "Tarladaki tren raydan \xE7\u0131km\u0131\u015F yat\u0131yor. Onu kald\u0131r,
+      raylar\u0131n\u0131 da onar ki hasat iskeleye vars\u0131n."
+    thanks: "D\xFCd\xFCk sesini duydum! K\xF6y yeniden ticarete ba\u015Fl\u0131yor."
+    goal: 11
+    sitePath: Farm_Island/WagonRoute_ToTradeIsland
+    item: 0
+    amount: 1
+  - title: Demirciden silah al
+    ask:
+    - "Ormana k\xF6pr\xFC kurmadan \xF6nce bil: geceleri oradan kemik t\u0131k\u0131rt\u0131lar\u0131
+      geliyor."
+    - "Demirciyle konu\u015F, ne isterse getir. Eline silah almadan ormana ayak basma."
+    thanks: "Arbalet sana yak\u0131\u015Ft\u0131! Art\u0131k ormana gidebilirsin."
+    goal: 4
+    sitePath: 
+    item: 0
+    amount: 1
+  - title: "Orman k\xF6pr\xFCs\xFCn\xFC tamir et"
+    ask:
+    - "Orman Adas\u0131'n\u0131n \xE7amlar\u0131 en sa\u011Flam odunu verir. K\xF6pr\xFCs\xFCn\xFC
+      onar, ormana yol a\xE7\u0131ls\u0131n."
+    thanks: "Orman yolu a\xE7\u0131ld\u0131. \xC7amlar\u0131n kokusu buraya kadar
+      geliyor."
+    goal: 0
+    sitePath: Forest_Island/Bridge_ToCentralIsland
+    item: 0
+    amount: 1
+  - title: "Orman\u0131 iskeletlerden temizle"
+    ask:
+    - "K\xF6pr\xFC haz\u0131r, ama orman h\xE2l\xE2 onlar\u0131n elinde."
+    - "Dikkatli ol, dibine kadar gelirlerse uzakla\u015F. Orman temizlenince oduncumuz
+      da i\u015Finin ba\u015F\u0131na d\xF6ner."
+    thanks: "T\u0131k\u0131rt\u0131lar kesildi! Orman yeniden bizim."
+    goal: 5
+    sitePath: Forest_Island
+    item: 0
+    amount: 9
+  - title: "Ta\u015F Oca\u011F\u0131 k\xF6pr\xFCs\xFCn\xFC tamir et"
+    ask:
+    - "Orman\u0131n \xF6tesinde Ta\u015F Oca\u011F\u0131 var. Oraya giden k\xF6pr\xFCy\xFC
+      de onaral\u0131m."
+    thanks: "Ta\u015F Oca\u011F\u0131'na ula\u015Ft\u0131k. Dedelerim o ta\u015Flarla
+      kurdu bu k\xF6y\xFC."
+    goal: 0
+    sitePath: Quarry_Island/Bridge_ToForest
+    item: 0
+    amount: 1
+  - title: "Ta\u015F Oca\u011F\u0131 Madeni'ni temizle"
+    ask:
+    - "Ta\u015F Oca\u011F\u0131'ndaki eski madenden geceleri \xE7eki\xE7 sesi geliyor.
+      Oysa orada kimse \xE7al\u0131\u015Fm\u0131yor."
+    - "\u0130\xE7eridekiler kalabal\u0131k, ba\u015Flar\u0131nda da iri k\u0131y\u0131m
+      biri var. Durursan ezilirsin."
+    thanks: "O koca golemi sen mi devirdin? Torunlar\u0131ma anlataca\u011F\u0131m!"
+    goal: 9
+    sitePath: Quarry_Mine
+    item: 0
+    amount: 1
+  - title: "Demirciye golemin k\xF6z\xFCn\xFC g\xF6ster"
+    ask:
+    - "Golemin g\xF6\u011Fs\xFCnden k\xF6z m\xFC d\xFC\u015Ft\xFC? Aman elin yanmas\u0131n!"
+    - "Demirci b\xF6yle \u015Feylere bay\u0131l\u0131r. G\xF6t\xFCr g\xF6ster, bakal\u0131m
+      ne \xE7\u0131karacak."
+    thanks: "O g\xFCr\xFClt\xFCy\xFC k\xF6y\xFCn \xF6b\xFCr ucundan duydum! Art\u0131k
+      iskeletler d\xFC\u015F\xFCns\xFCn."
+    goal: 12
+    sitePath: 
+    item: 0
+    amount: 1
+  - title: "Kristal k\xF6pr\xFCs\xFCn\xFC tamir et"
+    ask:
+    - "Ta\u015F Oca\u011F\u0131'n\u0131n ard\u0131nda, geceleri parlayan Kristal
+      Adas\u0131 var. K\xF6pr\xFCs\xFCn\xFC onar\u0131rsan yeniden g\xF6rebiliriz."
+    thanks: "Kristallerin \u0131\u015F\u0131\u011F\u0131n\u0131 buradan bile g\xF6r\xFCyorum!"
+    goal: 0
+    sitePath: Crystal_Island/Bridge_ToQuarry
+    item: 0
+    amount: 1
+  - title: "Ya\u015Fl\u0131ya elmas getir"
+    ask:
+    - "Asamdaki fenerin \u0131\u015F\u0131\u011F\u0131 zay\u0131flad\u0131. Kristal
+      Adas\u0131'ndan bana bir elmas getirir misin?"
+    thanks: "Ne kadar parlak! Fenerimin \u0131\u015F\u0131\u011F\u0131 art\u0131k
+      hi\xE7 s\xF6nmez."
+    goal: 1
+    sitePath: 
+    item: 4
+    amount: 1
+  - title: "Kristal Ma\u011Faras\u0131'n\u0131 temizle"
+    ask:
+    - "Elmas\u0131n \u0131\u015F\u0131\u011F\u0131nda g\xF6rd\xFCm: Kristal Adas\u0131'n\u0131n
+      alt\u0131nda bir b\xFCy\xFCc\xFC \xF6l\xFCleri uyand\u0131r\u0131yor."
+    - "Ona yakla\u015Fma, dumana kar\u0131\u015F\u0131r. Att\u0131klar\u0131ndan
+      da ka\xE7."
+    thanks: "B\xFCy\xFCs\xFC bozuldu, kristaller yine \u015Fark\u0131 s\xF6yl\xFCyor!"
+    goal: 9
+    sitePath: Crystal_Mine
+    item: 0
+    amount: 1
+  - title: Bir adaya korucu ata
+    ask:
+    - "Bask\u0131nlar bitmek bilmiyor. Sen bir adaya ko\u015Farken \xF6tekiler a\u011Fl\u0131yor."
+    - "Eskiden her adan\u0131n bir korucusu vard\u0131. B\xFCy\xFCc\xFCden kalan
+      o g\xF6z demircinin i\u015Fine yarayabilir. Bir konu\u015Fun."
+    thanks: "Ye\u015Fil pelerini yeniden g\xF6rmek ne g\xFCzel! Bu gece ben de rahat
+      uyurum."
+    goal: 13
+    sitePath: 
+    item: 0
+    amount: 1
+  - title: "Maden k\xF6pr\xFCs\xFCn\xFC tamir et"
+    ask:
+    - "Son k\xF6pr\xFC Maden Adas\u0131'na gidiyor. Alt\u0131n yaln\u0131zca orada
+      \xE7\u0131kar, demirin de en bolu orada."
+    thanks: "Madene vard\u0131k! Demir de alt\u0131n da orada."
+    goal: 0
+    sitePath: Mineral_Grove_Island/Bridge_ToCrystalIsland
+    item: 0
+    amount: 1
+  allDone: "G\xF6kteki k\xF6y\xFCm\xFCz yeniden ya\u015F\u0131yor. Hepsi senin eme\u011Fin.
+    \u0130stedi\u011Fin kadar kal, buras\u0131 art\u0131k senin de evin."
+  talkIcon: {fileID: 21300000, guid: 04ff29bb690a6d34594fd9ccddccaa29, type: 3}

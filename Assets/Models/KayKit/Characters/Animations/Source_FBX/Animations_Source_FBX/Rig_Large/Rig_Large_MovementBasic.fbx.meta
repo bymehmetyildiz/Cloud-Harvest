@@ -693,8 +693,8 @@ ModelImporter:
   assetBundleVariant: 
 AssetOrigin:
   serializedVersion: 1
-  productId: 290679
-  packageName: KayKit - Adventurers Character Pack (for Unity)
-  packageVersion: 2.0.1
-  assetPath: Assets/KayKit/Characters/Animations/Source_FBX/Animations_Source_FBX/Rig_Large/Rig_Large_MovementBasic.fbx
-  uploadId: 831988
+  productId: 290680
+  packageName: KayKit - Skeletons Character Pack (for Unity)
+  packageVersion: 1.1.1
+  assetPath: Assets/Models/KayKit/Characters/Animations/Source_FBX/Animations_Source_FBX/Rig_Large/Rig_Large_MovementBasic.fbx
+  uploadId: 832000

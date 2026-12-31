@@ -19,7 +19,9 @@ public class RepairPlan : ScriptableObject
         [Tooltip("Sahnedeki yeri, ör. Farm_Island/Bridge_ToCentralIsland")]
         public string path;
         public Cost[] cost;
-        [Tooltip("Yalnızca binalar: yıkık model. Köprü ve raylarda boş; parçaları eksiltilir.")]
+        [Tooltip("Yalnızca raylar: hat bu kadar bloğa bölünür; malzeme listesi her blok için ayrı ayrı istenir."), Min(1)]
+        public int blocks = 1;
+        [Tooltip("Binaların ve kuyunun yıkık modeli. Köprü ve raylarda boş; parçaları eksiltilir.")]
         public Mesh ruin;
     }
 
@@ -43,14 +45,20 @@ public class RepairPlan : ScriptableObject
 
     public Sprite IconOf(CollectibleType type) => Array.Find(icons, i => i.type == type).sprite;
 
+    /// <summary>Yolu sahnenin kökünden arar; başka adadaki aynı adlı yapıyla karışmaz.</summary>
+    public static GameObject Find(string path) => GameObject.Find(path.StartsWith("/") ? path : "/" + path);
+
+    /// <summary>Yapının (raysa herhangi bir bloğunun) tamiri bekliyor mu?</summary>
+    public static bool IsBroken(GameObject target) => target && Array.Exists(target.GetComponents<RepairSite>(), s => s.IsBroken);
+
     /// <summary>Sahnedeki yapıları yıkık hale getirir.</summary>
     public void Apply()
     {
         if (startRepaired) return;
         foreach (Site s in sites)
         {
-            GameObject target = GameObject.Find(s.path);
-            if (target) target.AddComponent<RepairSite>().Break(s, this);
+            GameObject target = Find(s.path);
+            if (target) RepairSite.Break(target, s, this);
             else Debug.LogWarning($"RepairPlan: sahnede '{s.path}' yok, '{s.title}' atlandı.");
         }
     }

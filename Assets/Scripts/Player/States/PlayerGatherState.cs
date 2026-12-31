@@ -8,8 +8,11 @@ public abstract class PlayerGatherState : PlayerState
     readonly float[] hitTimes;      // vuruş anları (animasyonun 0-1 arası)
     readonly float standDistance;   // kaynağın kenarına uzaklık
 
+    /// <summary>İlk vuruştan önceki gerilme: animasyonda başladığı ve bittiği an (0-1), kaç saniye süreceği. Süre 0 ise yok.</summary>
+    protected float windFrom, windTo, windTime;
+
     Collectible target;
-    bool working, broken;
+    bool working, broken, winding;
     float lastTime;
 
     protected PlayerGatherState(StateMachine stateMachine, string animBoolName, CharacterController controller, Player player,
@@ -24,7 +27,7 @@ public abstract class PlayerGatherState : PlayerState
     public override void Enter()
     {
         target = player.gathering.Target;
-        working = broken = false;
+        working = broken = winding = false;
         lastTime = 0;
         stateTimer = 0.6f; // yanaşma için en uzun süre
         player.animator.SetBool("Move", true);
@@ -32,6 +35,7 @@ public abstract class PlayerGatherState : PlayerState
 
     public override void Exit()
     {
+        player.animator.speed = 1;
         player.animator.SetBool("Move", false);
         base.Exit();
         player.gathering.ShowTool(action, false);
@@ -50,6 +54,12 @@ public abstract class PlayerGatherState : PlayerState
 
         AnimatorStateInfo info = player.animator.IsInTransition(0) ? player.animator.GetNextAnimatorStateInfo(0) : player.animator.GetCurrentAnimatorStateInfo(0);
         if (!info.IsName(clipState)) return;
+        if (winding)
+        {
+            // Aleti yavaşça kaldırır, tepeye varınca normal hızla indirir
+            winding = info.normalizedTime < windTo;
+            player.animator.speed = winding ? (windTo - windFrom) * info.length * player.animator.speed / windTime : 1;
+        }
         foreach (float hit in hitTimes)
             if (Mathf.Floor(info.normalizedTime - hit) > Mathf.Floor(lastTime - hit)) { Hit(); if (broken) break; }
         lastTime = info.normalizedTime;
@@ -69,6 +79,10 @@ public abstract class PlayerGatherState : PlayerState
         player.animator.SetBool("Move", false);
         player.animator.SetBool(animBoolName, true);
         player.gathering.ShowTool(action, true);
+        if (windTime <= 0) return;
+        winding = true;
+        lastTime = windFrom;
+        player.animator.CrossFade(clipState, 0.15f, 0, windFrom);
     }
 
     void Hit()

@@ -11,17 +11,25 @@ public class PlayerGathering : MonoBehaviour
 
     public Collectible Target { get; private set; }
     public CarryItem TargetItem { get; private set; }
+    /// <summary>Eğilmiş, hedefindekini alıyor mu?</summary>
+    public bool Reaching => player.stateMachine.currentState == player.interactState;
     public CarryItem Carried { get; private set; }
     /// <summary>Yakındaki yıkık yapı.</summary>
     public RepairSite Site { get; private set; }
     public RepairPlan Plan { get; private set; }
+    /// <summary>Konuşulabilecek kadar yakındaki köyün yaşlısı.</summary>
+    public VillageElder Elder { get; private set; }
     public GatherUI UI { get; private set; }
+
+    /// <summary>Tüccar ve trenle ilgili, şu an yapılabilecek iş.</summary>
+    TradeSystem.Deal deal;
+    bool dealing;
 
     const float LiftTime = 0.25f;
 
     Player player;
     Transform rightHand, leftHand;
-    GameObject pickaxe, saw, hammer;
+    GameObject pickaxe, saw, hammer, wrench;
     int carryLayer;
     float nextSearch, liftAge;
     Vector3 liftFrom;
@@ -46,9 +54,21 @@ public class PlayerGathering : MonoBehaviour
         saw = MakeTool(settings.saw, settings.sawRotation);
         Plan = Resources.Load<RepairPlan>("RepairPlan");
         if (Plan) { hammer = MakeTool(Plan.hammer, Plan.hammerRotation); Plan.Apply(); }
+        SaveGame save = SaveGame.Begin(this);
         UI = GatherUI.Create(settings);
         UI.Clicked += OnClick;
         UI.DropClicked += Drop;
+        VillageElder.Begin(this, settings);
+        TradeSystem.Begin(this, settings);
+        if (TradeSystem.Instance) VillageJobs.Begin(this, settings);
+        WorldEdge.Open();
+        if (!SaveGame.Resumed) Camp.SendToStart(player);
+        FallGuard guard = FallGuard.Begin(this);
+        Camp.Begin(this, guard);
+        PlayerCombat.Begin(this, guard);
+        Mines.Begin(this, guard);
+        Raids.Begin(this, guard);
+        save.Restore(guard);
     }
 
     void OnDestroy() { if (UI) Destroy(UI.gameObject); }
@@ -66,6 +86,13 @@ public class PlayerGathering : MonoBehaviour
 
     public void ShowHammer(bool on) => hammer.SetActive(on);
 
+    public void ShowWrench(bool on)
+    {
+        JobBook book = VillageJobs.Instance ? VillageJobs.Instance.Book : null;
+        if (!wrench && book && book.wrench) wrench = MakeTool(book.wrench, book.wrenchTurn);
+        if (wrench) wrench.SetActive(on);
+    }
+
     /// <summary>Kazmanın ucu / testerenin kestiği yer.</summary>
     public Vector3 HitPoint(GatherAction action) => action == GatherAction.Saw
         ? transform.position + transform.forward * 0.5f + Vector3.up * 0.35f
@@ -74,17 +101,28 @@ public class PlayerGathering : MonoBehaviour
     void Update()
     {
         bool free = player.stateMachine.currentState == player.idleState || player.stateMachine.currentState == player.moveState;
+        Elder = null;
+        dealing = false;
+        // Tüccarın listesi açıkken butonlar üstüne binmesin
+        if (TradeSystem.Instance && TradeSystem.Instance.UI.Open) free = false;
+        if (VillageJobs.Instance && VillageJobs.Instance.Talking) free = false;
+        if (PlayerCombat.Instance && PlayerCombat.Instance.Threat && !Carried) free = false; // kovalanırken toplama yok
         if (!free) { UI.HidePrompt(); UI.ShowDrop(false); UI.ShowRepair(null, default, settings, Plan); return; }
 
         UI.ShowDrop(Carried && liftAge >= 0.6f); // eline yerleşip belirmesi bitsin
         Site = Plan ? RepairSite.Nearest(transform.position, Plan.range) : null;
         Vector3 siteAt = Site ? Site.Anchor(transform.position) : default;
         UI.ShowRepair(Site, siteAt, settings, Plan);
+        VillageElder elder = VillageElder.Instance;
+        if (elder && !elder.Talking && elder.InReach(transform.position)) Elder = elder;
         if (Carried)
         {
             Target = null;
             TargetItem = null;
-            if (CanRepair) UI.ShowPrompt(siteAt, Plan.repairIcon); else UI.HidePrompt();
+            if (CanRepair) UI.ShowPrompt(siteAt, Plan.repairIcon);
+            else if (liftAge >= 0.6f && FindDeal()) UI.ShowPrompt(deal.at, deal.icon);
+            else if (Elder) UI.ShowPrompt(Elder.Head, CanGive ? settings.dropIcon : elder.TalkIcon);
+            else UI.HidePrompt();
             return;
         }
 
@@ -95,7 +133,13 @@ public class PlayerGathering : MonoBehaviour
             Target = TargetItem ? null : Collectible.FindInReach(transform.position, transform.forward, settings.range);
             if (Target && settings.For(Target.collectibleType) == null) Target = null;
         }
-        if (TargetItem) UI.ShowPrompt(TargetItem.transform.position + Vector3.up * (TargetItem.height + 0.6f), settings.liftIcon);
+        // Yaşlının dibindeki eşya ondan yakınsa önce eşya
+        if (Elder && TargetItem && Vector3.Distance(TargetItem.transform.position, transform.position) < Elder.Distance(transform.position)) Elder = null;
+        // Vagondaki ya da yığındaki mal daha yakınsa önce o
+        if (FindDeal() && TargetItem && Vector3.Distance(TargetItem.transform.position, transform.position) < deal.distance + 0.5f) dealing = false;
+        if (dealing) UI.ShowPrompt(deal.at, deal.icon);
+        else if (Elder) UI.ShowPrompt(Elder.Head, elder.TalkIcon);
+        else if (TargetItem) UI.ShowPrompt(TargetItem.transform.position + Vector3.up * (TargetItem.height + 0.6f), settings.liftIcon);
         else if (Target) UI.ShowPrompt(PromptPoint(Target), settings.tapIcon);
         else UI.HidePrompt();
     }
@@ -107,14 +151,41 @@ public class PlayerGathering : MonoBehaviour
         return new Vector3(b.center.x, Mathf.Min(b.max.y, c.transform.position.y + 1.3f) + 0.65f, b.center.z);
     }
 
+    bool FindDeal()
+    {
+        dealing = TradeSystem.Instance && TradeSystem.Instance.Find(transform.position, Carried, out deal);
+        if (Camp.Instance && Camp.Instance.Find(transform.position, Carried, out TradeSystem.Deal near) && (!dealing || near.distance < deal.distance))
+        {
+            deal = near;
+            dealing = true;
+        }
+        if (VillageJobs.Instance && VillageJobs.Instance.Find(transform.position, Carried, out TradeSystem.Deal job) && (!dealing || job.distance < deal.distance))
+        {
+            deal = job;
+            dealing = true;
+        }
+        if (Mines.Instance && Mines.Instance.Find(transform.position, Carried, out TradeSystem.Deal mine) && (!dealing || mine.distance < deal.distance))
+        {
+            deal = mine;
+            dealing = true;
+        }
+        return dealing;
+    }
+
     bool CanRepair => Site && Carried && liftAge >= 0.6f && Site.Needs(Carried.type);
+
+    bool CanGive => Elder && Carried && liftAge >= 0.6f && Elder.Wants(Carried.type);
 
     void OnClick()
     {
-        if (CanRepair) { player.stateMachine.ChangeState(player.hammeringState); return; }
+        if (CanRepair) { if (Camp.CanHammer()) player.stateMachine.ChangeState(player.hammeringState); return; }
+        if (dealing) { dealing = false; deal.act(); return; }
+        if (CanGive) { Elder.Receive(TakeCarried()); return; }
+        if (Elder) { Elder.Speak(); return; }
         if (Carried) return;
         if (TargetItem) { player.stateMachine.ChangeState(player.interactState); return; }
         if (!Target || !Target.CanHarvest) return;
+        if (!Camp.Has(settings.For(Target.collectibleType).action)) return;
         switch (settings.For(Target.collectibleType).action)
         {
             case GatherAction.Pickaxe: player.stateMachine.ChangeState(player.pixaxeState); break;
@@ -149,10 +220,10 @@ public class PlayerGathering : MonoBehaviour
         return item;
     }
 
-    public static void Effect(GameObject prefab, Vector3 at, float scale)
+    public static void Effect(GameObject prefab, Vector3 at, float scale, Quaternion? turn = null)
     {
         if (!prefab) return;
-        GameObject fx = Instantiate(prefab, at, prefab.transform.rotation);
+        GameObject fx = Instantiate(prefab, at, turn ?? prefab.transform.rotation);
         fx.transform.localScale = Vector3.one * scale;
         foreach (ParticleSystem p in fx.GetComponentsInChildren<ParticleSystem>())
         {

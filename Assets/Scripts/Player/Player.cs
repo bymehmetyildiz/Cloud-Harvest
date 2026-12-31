@@ -31,6 +31,14 @@ public class Player : MonoBehaviour
     public PlayerPixaxeState pixaxeState;
     public PlayerWorkState workState;
     public PlayerSawState sawState;
+    public PlayerRideState rideState;
+    public PlayerClimbState climbState;
+    public PlayerFallState fallState;
+    public PlayerDownState downState;
+
+    /// <summary>Doluyken yürüdüğü yöne değil, bu noktaya (düşmana) bakar.</summary>
+    public Vector3? AimAt { get; set; }
+    static readonly int MoveX = Animator.StringToHash("MoveX"), MoveZ = Animator.StringToHash("MoveZ");
 
     [HideInInspector]
     public PlayerGathering gathering;
@@ -61,6 +69,10 @@ public class Player : MonoBehaviour
         pixaxeState = new PlayerPixaxeState(stateMachine, "Pixaxe", controller, this);
         workState = new PlayerWorkState(stateMachine, "Work", controller, this);
         sawState = new PlayerSawState(stateMachine, "Saw", controller, this);
+        rideState = new PlayerRideState(stateMachine, "Idle", controller, this);
+        climbState = new PlayerClimbState(stateMachine, "Climb", controller, this);
+        fallState = new PlayerFallState(stateMachine, "Fall", controller, this);
+        downState = new PlayerDownState(stateMachine, "Down", controller, this);
     }
 
     void Start()
@@ -90,6 +102,7 @@ public class Player : MonoBehaviour
 
     private void ApplyGravity()
     {
+        if (!controller.enabled) return; // trende, merdivende ya da düşerken
         if (controller.isGrounded && verticalVelocity < 0f)
             verticalVelocity = -2f;
         else
@@ -114,7 +127,12 @@ public class Player : MonoBehaviour
         Quaternion targetRotation = Quaternion.LookRotation(move);
         move.Normalize();
 
-        if(IsMoving())
+        // Nişan alırken yana ve geriye de koşar
+        Vector3 local = AimAt.HasValue ? transform.InverseTransformDirection(move) : Vector3.forward;
+        animator.SetFloat(MoveX, local.x, 0.08f, Time.deltaTime);
+        animator.SetFloat(MoveZ, local.z, 0.08f, Time.deltaTime);
+        if (AimAt.HasValue) Face(AimAt.Value);
+        else if(IsMoving())
             transform.rotation = Quaternion.Slerp(
             transform.rotation,
             targetRotation,
@@ -132,6 +150,8 @@ public class Player : MonoBehaviour
         if (d.sqrMagnitude > 0.0001f)
             transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(d), 14f * Time.deltaTime);
     }
+
+    public void StopFalling() => verticalVelocity = 0;
 
     public bool IsMoving()
     {

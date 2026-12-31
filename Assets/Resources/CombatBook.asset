@@ -1,0 +1,73 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b1dc14e7ece3edd4cbdd5ed18f02ac3f, type: 3}
+  m_Name: CombatBook
+  m_EditorClassIdentifier: 
+  health: 5
+  healAfter: 4
+  healEvery: 0.8
+  safeTime: 0.7
+  weapon: {fileID: 919132149155446097, guid: 5eeb7e2139a58434db5d65ee7437739a, type: 3}
+  weaponRotation: {x: 0, y: 0, z: 0}
+  weaponMuzzle: {x: 0, y: 0.05, z: 0.9}
+  arrow: {fileID: 5237501439189575780, guid: 77bace5d55018014f97d821a228cff81, type: 3}
+  range: 6
+  shootEvery: 0.4
+  damage: 1
+  arrowSpeed: 12
+  shotgun: {fileID: 919132149155446097, guid: 2734cc8646d803147828c92943cb0905, type: 3}
+  shotgunRotation: {x: 0, y: 0, z: 0}
+  muzzle: {x: 0, y: 0.05, z: 1.15}
+  pellet: {fileID: 4681397718941285977, guid: 1c86489fa896dbc4a90bb9453e2150ba, type: 3}
+  pelletSpeed: 14
+  blastRange: 4.2
+  blastAngle: 6
+  blastWidth: 1.4
+  blastEvery: 0.8
+  blastDamage: 3
+  blastPush: 0.9
+  pellets: 5
+  blastEffect: {fileID: 6791356878692648208, guid: eb1b84968eb0c6d4e802568bf2e3e700, type: 3}
+  blastScale: 0.9
+  weaponIcon: {fileID: 21300000, guid: 2fb2f9db5dff6504aa1d8f32d87f4603, type: 3}
+  shotgunIcon: {fileID: 21300000, guid: 804d78305bdf7ed4d9eda08dac6c385d, type: 3}
+  holdTime: 15
+  aimHand: {x: 0.25, y: 0.5, z: 0.3}
+  aimTwist: -30
+  carryHand: {x: 0.28, y: 0.33, z: 0.1}
+  carryTilt: 22
+  weaponGrip: {x: 0, y: -0.04, z: -0.05}
+  shotgunGrip: {x: 0, y: -0.03, z: -0.02}
+  weaponScale: 1
+  shotgunScale: 0.75
+  weaponBack: {x: 0.25970694, y: 0.45111418, z: -0.23557183}
+  weaponBackTurn: {x: 316.26297, y: 266.82016, z: 92.19955}
+  shotgunBack: {x: 0.20199427, y: 0.50642216, z: -0.30877808}
+  shotgunBackTurn: {x: 316.26297, y: 266.82016, z: 92.19955}
+  hitEffect: {fileID: 6523984424555694555, guid: 1a55e7da2e6292a48a2243bf1189d810, type: 3}
+  hitScale: 0.6
+  deathEffect: {fileID: 141433446842962269, guid: 9fe8f8b3288e45a44af36ff8aa04486e, type: 3}
+  deathScale: 0.5
+  kinds:
+  - {fileID: 6724577246834004692, guid: 03ff4115dc398c64a829a0078ef0c567, type: 3}
+  - {fileID: 8224883883364980837, guid: b38ce529281ad524081988266025a6a5, type: 3}
+  - {fileID: 6330645147605440140, guid: 5759238205399d94781eb176b9b50057, type: 3}
+  places:
+  - {x: -44, y: 1.0000005, z: 31, w: 0}
+  - {x: -42.5, y: 1.0000005, z: 29.5, w: 0}
+  - {x: -45.5, y: 1.0000005, z: 29.5, w: 0}
+  - {x: -50, y: 1.0000005, z: 31, w: 0}
+  - {x: -51.5, y: 1.0000005, z: 32, w: 1}
+  - {x: -50.5, y: 1.0000005, z: 29.5, w: 0}
+  - {x: -47.34515, y: 1.0000005, z: 25.478354, w: 2}
+  - {x: -46.029057, y: 1.0000005, z: 25.760685, w: 1}
+  - {x: -51.183712, y: 1.0000005, z: 24.57868, w: 0}

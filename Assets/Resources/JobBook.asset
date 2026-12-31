@@ -1,0 +1,719 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dadb6920169db6b4ebca396bb901a74b, type: 3}
+  m_Name: JobBook
+  m_EditorClassIdentifier: 
+  people:
+  - villager: {fileID: 4339144732558912441, guid: 9896dd927da83fb48a02fb803dbf5f4e, type: 3}
+    name: "\xC7ift\xE7i"
+    chat:
+    - "Toprak emek ister ama kar\u015F\u0131l\u0131\u011F\u0131n\u0131 da verir."
+    - "Ba\u015Faklar r\xFCzg\xE2rda sallan\u0131nca b\xFCt\xFCn yorgunlu\u011Fum
+      ge\xE7iyor."
+  - villager: {fileID: 6837834092925097443, guid: e63efc69aaf169341a57d825364d6c73, type: 3}
+    name: "F\u0131r\u0131nc\u0131"
+    chat:
+    - "S\u0131cak ekmek kokusu k\xF6y\xFCn en g\xFCzel sabah selam\u0131d\u0131r."
+    - "F\u0131r\u0131n yan\u0131yorsa umut da vard\u0131r."
+    - "Bir g\xFCn sana da\u011F \xE7ile\u011Fiyle \xE7\xF6rek yapaca\u011F\u0131m."
+  - villager: {fileID: 8501362063056066201, guid: 12dbb1cbc36019445a643deac0d3b1aa, type: 3}
+    name: Demirci
+    chat:
+    - "\xD6rs sustu mu k\xF6y uyur. Ben susturmam!"
+    - "\u0130yi alet, iyi malzemeyle ba\u015Flar."
+  - villager: {fileID: 629005292006294581, guid: 092a50a61c6f1ea4c90d93b1c5387274, type: 3}
+    name: "Pazarc\u0131"
+    chat:
+    - "Tezg\xE2h dolu olunca herkesin y\xFCz\xFC g\xFCl\xFCyor."
+    - Uzak adalardan gelenler hep bizim sebzeyi sorar.
+  - villager: {fileID: 5414901063792912570, guid: 4764e88f6ec800c4095048562750257b, type: 3}
+    name: Oduncu
+    chat:
+    - "Her \xE7am\u0131n yerine bir fidan b\u0131rak\u0131r\u0131m, orman da bana
+      k\xFCsmez."
+    - "Orman\u0131n derinlerinden bazen tuhaf t\u0131k\u0131rt\u0131lar geliyor..."
+  - villager: {fileID: 8427231764061814006, guid: c63c9a65ca6089a4fba04591c0658afc, type: 3}
+    name: Madenci
+    chat:
+    - "Ta\u015F\u0131n dilini bilirsen, nereye vuraca\u011F\u0131n\u0131 o s\xF6yler."
+    - "Kazman keskin, bile\u011Fin sa\u011Flam olsun!"
+  - villager: {fileID: 2003096539513072130, guid: 518886d6cdbf2b241ae25e1a887263e1, type: 3}
+    name: "Ta\u015F\u0131y\u0131c\u0131"
+    chat:
+    - "Y\xFCk benim i\u015Fim, sen keyfine bak!"
+    - "Trenin d\xFCd\xFC\u011F\xFCn\xFC duyunca ad\u0131mlar\u0131m h\u0131zlan\u0131yor."
+  - villager: {fileID: 4552722525797775233, guid: 592afc23368ed544cb7a34143b08687b, type: 3}
+    name: "F\u0131r\u0131nc\u0131 yama\u011F\u0131"
+    chat:
+    - "Odunu ben ta\u015F\u0131r\u0131m, s\u0131cak ekme\u011Fin kenar\u0131 da bana
+      kal\u0131r!"
+    - "Ustam hamuru anlat\u0131r, ben h\xE2l\xE2 odunu \xF6\u011Freniyorum."
+  - villager: {fileID: 6372341491315042180, guid: de5fb5b7f669b81489c1eaf6955f832b, type: 3}
+    name: "Su ta\u015F\u0131y\u0131c\u0131"
+    chat:
+    - "Kovay\u0131 d\xF6kmeden y\xFCr\xFCmenin s\u0131rr\u0131 acele etmemek."
+    - "Bizim kuyunun suyu buluttan s\xFCz\xFCl\xFCr derler."
+  - villager: {fileID: 8083407145341462169, guid: 111fc5aca8ecde74599475acd020e86b, type: 3}
+    name: "Bah\xE7\u0131van"
+    chat:
+    - "Karpuzlarla konu\u015Fuyorum, bence dinliyorlar."
+    - "Bug\xFCn hangi havu\xE7 en tombul oldu, g\xF6rd\xFCn m\xFC?"
+  - villager: {fileID: 7605647278312001383, guid: 965ee812181280e459b06cb7af9a2490, type: 3}
+    name: "Demirci \xE7\u0131ra\u011F\u0131"
+    chat:
+    - "Bir g\xFCn kendi \xF6rs\xFCm olacak!"
+    - "Kazma a\u011F\u0131r ama ustam\u0131n bak\u0131\u015F\u0131 daha a\u011F\u0131r."
+  - villager: {fileID: 7493720039985916629, guid: 9799e6f509cac2c4d87bb21c97f2b58e, type: 3}
+    name: "Bak\u0131m ustas\u0131"
+    chat:
+    - "Tren konu\u015Fur, bilir misin? T\u0131k\u0131r derse iyi, tak\u0131r derse
+      bana gelir."
+    - "Y\xFCz\xFCmdeki leke mi? Ya\u011F de\u011Fil o, madalya!"
+    - "Bir c\u0131vatay\u0131 ne az ne \xE7ok s\u0131kacaks\u0131n. Hayat da \xF6yle."
+  - villager: {fileID: 107780216675930166, guid: cd9ea902ea311fe40b9abb2478613762, type: 3}
+    name: "Mobilyac\u0131"
+    chat:
+    - "\u0130ki \xF6l\xE7, bir kes. B\xFCt\xFCn s\u0131r bu."
+    - "Her odunun i\xE7inde bir sandalye uyur, ben sadece uyand\u0131r\u0131r\u0131m."
+    - "Kalemimi g\xF6rd\xFCn m\xFC? Demin buradayd\u0131..."
+  - villager: {fileID: 6754519719146143249, guid: a54801ff3286421489818da583e001e3, type: 3}
+    name: "Baltac\u0131"
+    chat:
+    - "Odunu ben ta\u015F\u0131r\u0131m, tala\u015F\u0131 ustam s\xFCp\xFCr\xFCr.
+      Ya da tam tersi."
+    - "Yerde yatan odunu g\xF6r\xFCnce dayanam\u0131yorum, al\u0131p g\xF6t\xFCr\xFCyorum."
+  bread:
+    baker: {fileID: 6837834092925097443, guid: e63efc69aaf169341a57d825364d6c73, type: 3}
+    gardener: {fileID: 8083407145341462169, guid: 111fc5aca8ecde74599475acd020e86b, type: 3}
+    bakery: Bakery
+    well: Well
+    rest: {x: -16.4, y: 1, z: 25.6}
+    sackAt: {x: -18.6, y: 1, z: 26.5}
+    flour:
+    - "F\u0131r\u0131n\u0131m\u0131 aya\u011Fa kald\u0131rd\u0131n, ellerine sa\u011Fl\u0131k!
+      Ama bacas\u0131na bak, t\xFCtm\xFCyor."
+    - "Bir avu\xE7 unum bile kalmad\u0131. Unsuz f\u0131r\u0131n so\u011Fuk bir ta\u015F
+      y\u0131\u011F\u0131n\u0131."
+    - "Bah\xE7\u0131vana yard\u0131m edersen bize bu\u011Fday yeti\u015Ftirir. Bah\xE7esi
+      hemen \u015Furada."
+    loaf:
+    - "Bu\u011Fday! Nas\u0131l da a\u011F\u0131r, nas\u0131l da alt\u0131n gibi..."
+    - "Bak, bacam t\xFCt\xFCyor! Bug\xFCn b\xFCt\xFCn k\xF6y s\u0131cak ekmek yiyecek."
+    - "Bah\xE7\u0131van bi\xE7tik\xE7e bana getirirsen bu duman hi\xE7 kesilmez."
+    clear:
+    - "F\u0131r\u0131nc\u0131 un derdinde ha? Benim de topra\u011F\u0131m nefes alam\u0131yor."
+    - "F\u0131rt\u0131na bah\xE7eyi odunla, ta\u015Fla doldurdu. Mantarlar bile yerle\u015Fmi\u015F."
+    - "\xC7itin i\xE7ini tertemiz yap, sonras\u0131n\u0131 konu\u015Furuz."
+    mendWell:
+    - "\u015Eu topra\u011Fa bak, mis gibi! Ama ekin susuz b\xFCy\xFCmez."
+    - "K\xF6y\xFCn kuyusu y\u0131k\u0131ld\u0131, i\xE7i ta\u015F dolu. Ya\u015Fl\u0131n\u0131n
+      hemen yak\u0131n\u0131nda."
+    - "Kuyuyu onar, suyu her g\xFCn ben ta\u015F\u0131r\u0131m."
+    seeds:
+    - "Toprak haz\u0131r, su haz\u0131r. Bir tek tohumum yok."
+    - "Tohumun iyisi Tarla Adas\u0131'nda, \xE7ift\xE7ide olur. Ondan bir \xE7uval
+      iste."
+    sowing:
+    - "\u0130\u015Fte bu, dolgun taneler! Gerisini bana b\u0131rak."
+    - "Ekerim, sular\u0131m, beklerim. Bu\u011Fday sarar\u0131nca sana haber veririm."
+    growing:
+    - "Bu\u011Fday acele ettirilmez. Sarar\u0131nca sana seslenirim."
+    spare:
+    - "Bah\xE7\u0131van tohum mu istiyor? Tarlam\u0131 aya\u011Fa kald\u0131rana
+      bir \xE7uval az bile!"
+    - "Al bakal\u0131m. S\xF6yle ona, s\u0131k eksin."
+    ready: "Bu\u011Fday hasad\u0131 haz\u0131r!\n\xC7uval bah\xE7enin kenar\u0131nda."
+    sack: {fileID: 5903685903268875979, guid: 9d9babcf3de29d94c935c422651ed2c1, type: 3}
+    smoke: {fileID: 5781224232720384081, guid: 750365ce32a2baa4495bad0b07a95305, type: 3}
+    smokeAt: {x: -20.81, y: 3.85, z: 33.21}
+  wood:
+    carpenter: {fileID: 107780216675930166, guid: cd9ea902ea311fe40b9abb2478613762, type: 3}
+    first: {fileID: 6837834092925097443, guid: e63efc69aaf169341a57d825364d6c73, type: 3}
+    workshop: Lumber_Mill
+    rest: {x: 3.2, y: 1, z: 43.6}
+    sawAt: {x: 6.1, y: 1, z: 44.1}
+    bench: {x: 4.2, y: 1, z: 44.2}
+    saw: {x: 6.1, y: 1.95, z: 45.2}
+    putAt: {x: 3.2, y: 1, z: 42.3}
+    amount: 4
+    seconds: 26
+    settle:
+    - "At\xF6lyemi yeniden dimdik g\xF6rmek ne g\xFCzel! Dur, daha aletlerimi diziyorum."
+    - "Sen \xF6nce f\u0131r\u0131nc\u0131yla bah\xE7\u0131van\u0131n i\u015Fini yoluna
+      koy. A\xE7 karn\u0131na testere tutulmaz."
+    ask:
+    - "Ellerine sa\u011Fl\u0131k, at\xF6lyem eskisinden sa\u011Flam olmu\u015F!"
+    - "F\u0131rt\u0131na k\xF6yde ne masa b\u0131rakt\u0131 ne sandalye. F\u0131r\u0131nc\u0131
+      ekme\u011Fi yerde kesiyor, d\xFC\u015F\xFCnebiliyor musun?"
+    - "\u0130lk masay\u0131 ona yapaca\u011F\u0131m. Bana 4 odun getir, gerisi testerenin
+      i\u015Fi."
+    start:
+    - "Mis gibi \xE7am kokusu! \xC7ekil bakal\u0131m, tala\u015F ka\xE7mas\u0131n
+      g\xF6z\xFCne."
+    busy:
+    - "Acele i\u015Fe tala\u015F kar\u0131\u015F\u0131r. Az kald\u0131, bitince seslenirim."
+    finished:
+    - "Bak \u015Fu masaya! Bir aya\u011F\u0131 bile sallanm\u0131yor."
+    - "F\u0131r\u0131nc\u0131ya g\xF6t\xFCr\xFCr m\xFCs\xFCn? Yerini o g\xF6stersin."
+    thanks:
+    - "Masa! Art\u0131k ekme\u011Fi yerde kesmeyece\u011Fim."
+    - "\u015E\xF6yle f\u0131r\u0131n\u0131n yan\u0131na koydum, gelen ge\xE7en bir
+      dilim als\u0131n."
+    ready: "Masa haz\u0131r!\nAt\xF6lyenin \xF6n\xFCnde seni bekliyor."
+    cracked:
+    - "Duydun mu o sesi? \xC7at diye gitti!"
+    - "Dedemden kalma testere b\u0131\xE7a\u011F\u0131yd\u0131. Bak, yar\u0131s\u0131
+      yerde yat\u0131yor."
+    - "Bunun yenisini ancak demirci d\xF6ver. O d\xF6nmeden bana i\u015F yok."
+    mended:
+    - "\u015Eu di\u015Flere bak, ay gibi parl\u0131yor! Demirci d\xF6kt\xFCrm\xFC\u015F."
+    - "\u0130lk i\u015Fim ona bir te\u015Fekk\xFCr olacak. Nedir, sorma, s\xFCrpriz."
+    crackNews: "Mobilyac\u0131n\u0131n testeresi k\u0131r\u0131ld\u0131!"
+    brokenBlade: {fileID: 4300000, guid: 9a0edfc7507fccb46b59f1760def763e, type: 2}
+    shard: {fileID: 6637260797747536909, guid: 16e2330da2a61a648880250fe3ffebef, type: 3}
+    shardAt: {x: 6.7, y: 1.01, z: 43.35}
+    cracksAfter: 2
+    smithy: Smithy
+    pieces:
+    - prefab: {fileID: 7992368611779684972, guid: 2546ce8679652a145957d0d88c3e1f8c, type: 3}
+      item: {fileID: 8148845323711572063, guid: 8e068d07e9de985429efeab973141680, type: 3}
+      at: {x: -13.4, y: 1, z: 29.1}
+      yaw: 0
+      after: 
+      news: 
+    - prefab: {fileID: 8158903728544947996, guid: 23a9574ef5f391d4e8644bd6f0155ae6, type: 3}
+      item: {fileID: 2094013554443856639, guid: c674eabbfe0896049bdf1f0d522d706b, type: 3}
+      at: {x: -9.5, y: 1, z: 24.3}
+      yaw: 180
+      after: 
+      news: "Mobilyac\u0131 bah\xE7enin yan\u0131na\nbir bank yapt\u0131!"
+    - prefab: {fileID: 3432398462704594752, guid: e7b16ab0a00abe04e929ce9448282b50, type: 3}
+      item: {fileID: 7386971733282335613, guid: 13f8a00b6da1d4444b0e26fbda40eb6e, type: 3}
+      at: {x: -2.4, y: 1, z: 47.3}
+      yaw: 180
+      after: Smithy
+      news: "Mobilyac\u0131 demirciye\nbir alet ask\u0131s\u0131 yapt\u0131!"
+    - prefab: {fileID: 5523016452372641436, guid: 1227ddb9853e0b74ea51d2afce453a6f, type: 3}
+      item: {fileID: 8377032937483610913, guid: 31e37491f98585c4bbcd9aa6194ce7aa, type: 3}
+      at: {x: -3.4, y: 1, z: 26.5}
+      yaw: 0
+      after: 
+      news: "Mobilyac\u0131 meydana\nbir \xE7i\xE7ek sand\u0131\u011F\u0131 koydu!"
+    - prefab: {fileID: 3493498340800085933, guid: 62407df454eebe6458640da69f4cd16e, type: 3}
+      item: {fileID: 2533197785509648054, guid: 23b643b8eed1fb8438929de51e209e5e, type: 3}
+      at: {x: -1.2, y: 1, z: 33.4}
+      yaw: 205
+      after: 
+      news: "Mobilyac\u0131 ku\u015Flara\nbir yuva yapt\u0131!"
+  market:
+    seller: {fileID: 629005292006294581, guid: 092a50a61c6f1ea4c90d93b1c5387274, type: 3}
+    settle:
+    - "Tezg\xE2h\u0131m\u0131 kuruyorum daha. K\xF6yde ekmek bile pi\u015Fmiyorken
+      kim al\u0131\u015Fveri\u015Fe \xE7\u0131kar?"
+    ask:
+    - "Pazar binas\u0131 yerli yerinde, eline sa\u011Fl\u0131k! Bir de tezg\xE2ha
+      bak: bombo\u015F."
+    - "Uzak adalardan gelen herkes \xF6nce sebze sorar. Karpuz, bal kaba\u011F\u0131,
+      havu\xE7... Hayali bile g\xFCzel."
+    - "Bah\xE7\u0131van\u0131n bir parseli bo\u015F duruyor. S\xF6yle ona, ne yeti\u015Ftirirse
+      al\u0131r\u0131m."
+    thanks:
+    - "\u015Eu karpuzlara bak, t\u0131klat\u0131nca davul gibi ses veriyor!"
+    - "Tezg\xE2h\u0131 hemen dizdim. Art\u0131k buras\u0131 ger\xE7ek bir pazar."
+    - "Bah\xE7\u0131van yeni hasat kald\u0131rd\u0131k\xE7a getir, tezg\xE2h bo\u015F
+      kalmas\u0131n."
+    seeds:
+    - "Pazarc\u0131 sebze mi istiyor? Ben de o bo\u015F parsele bak\u0131p bak\u0131p
+      i\xE7 \xE7ekiyordum."
+    - "Ama bende yaln\u0131zca bu\u011Fday var. Sebze tohumunu \xE7ift\xE7i saklar,
+      g\xF6z\xFC gibi bakar."
+    - "Tarla Adas\u0131'na gidip \xE7ift\xE7iden iste. Biraz nazlanabilir."
+    sowing:
+    - "Karpuz, bal kaba\u011F\u0131, havu\xE7... Hepsi bir torbada!"
+    - "Bir s\u0131ra ondan, bir s\u0131ra bundan ekerim. Gerisi suyla g\xFCne\u015Fin
+      i\u015Fi."
+    growing:
+    - "Karpuz sab\u0131r ister. Toplay\u0131nca kasay\u0131 bah\xE7enin kenar\u0131na
+      koyar\u0131m."
+    askHens:
+    - "Sebze tohumu mu? Var, var olmas\u0131na da ba\u015F\u0131m dertte."
+    - "F\u0131rt\u0131na k\xFCmesin kap\u0131s\u0131n\u0131 a\xE7t\u0131, \xFC\xE7
+      tavu\u011Fum adaya da\u011F\u0131ld\u0131. Ben birini tutsam \xF6teki ka\xE7\u0131yor."
+    - "Onlar\u0131 k\xFCmese geri getir. \xC7abuk yorulurlar, bir de sen ko\u015F
+      pe\u015Flerinden!"
+    askCrows:
+    - "K\u0131zlar evde! Bu ak\u015Fam yumurta var."
+    - "Ama tavuklar gidince tarla kargalara kald\u0131. Bak, ekini gagal\u0131yorlar!"
+    - "\xDCstlerine y\xFCr\xFC, ka\xE7s\u0131nlar. \u0130nat\xE7\u0131d\u0131rlar,
+      bir kerede gitmezler."
+    gift:
+    - "G\xF6rd\xFCn m\xFC nas\u0131l ka\xE7t\u0131lar! Ben de korkulu\u011Fumu diktim,
+      bir daha gelemezler."
+    - "S\xF6z s\xF6zd\xFCr. Karpuz, bal kaba\u011F\u0131, havu\xE7, hepsi bu torbada.
+      Bah\xE7\u0131vana selam s\xF6yle."
+    hensHome: "B\xFCt\xFCn tavuklar k\xFCmeste!\n\xC7ift\xE7iyle konu\u015F."
+    crowsGone: "Kargalar gitti!\n\xC7ift\xE7i tarlaya korkuluk dikti."
+    ready: "Sebzeler topland\u0131!\nKasa bah\xE7enin kenar\u0131nda."
+    hen: {fileID: 359643911744834828, guid: 4db5aa07ba800774ea66fce15b880f69, type: 3}
+    hens: 3
+    henSpots:
+    - {x: 23.5, y: 1, z: 27}
+    - {x: 35.5, y: 1, z: 28.5}
+    - {x: 43, y: 1, z: 30}
+    coop: {fileID: 3077807646115921689, guid: c3f506a298b12dd4a8d755563f0e436c, type: 3}
+    coopAt: {x: 26.5, y: 1, z: 29.5}
+    coopYaw: 180
+    crow: {fileID: 238582660369810499, guid: 948487024e7235048aabbd2bd72e7ea1, type: 3}
+    crows: 5
+    crowHeight: 0.62
+    crowRange: 0.6
+    crowNerve: 3
+    scarecrow: {fileID: 6549432329055456895, guid: 4c205cbe12cbba441a5562642976d5c1, type: 3}
+    scareAt: {x: 26, y: 1, z: 24}
+    scareYaw: 180
+    seed: {fileID: 6628293370003750675, guid: a56f06fdf258213458a1ae96f88395dc, type: 3}
+    crateAt: {x: -13.6, y: 1, z: 27}
+    stall: {fileID: 360399055641054638, guid: 997ad010aee6e2f46b157a41ec5a3e28, type: 3}
+    stallAt: {x: 32, y: 1, z: 55.2}
+    stallYaw: 180
+  feasts:
+  - site: MainHouse/Main_Hall
+    news: "Ana Bina yeniden ayakta!\nK\xF6y\xFCn kalbi at\u0131yor."
+    mood: 14
+    firework: {fileID: 8791802859087666345, guid: ae07f2a45f14a82428409cfe410e6002, type: 3}
+    skyAt: {x: -18.5, y: 3.6, z: 44.2}
+    spread: 3.8
+    fireworkScale: 0.6
+    rockets: 12
+    smoke: {fileID: 5781224232720384081, guid: 750365ce32a2baa4495bad0b07a95305, type: 3}
+    smokeAt: {x: -16.65, y: 6.15, z: 50.95}
+  - site: Cottage_01
+    news: "Evin \u0131\u015F\u0131klar\u0131 yand\u0131!\nAda halk\u0131 yuvas\u0131na
+      d\xF6nd\xFC."
+    mood: 14
+    firework: {fileID: 8791802859087666345, guid: ae07f2a45f14a82428409cfe410e6002, type: 3}
+    skyAt: {x: -1.5, y: 4.4, z: 22}
+    spread: 2.5
+    fireworkScale: 0.5
+    rockets: 8
+    smoke: {fileID: 5781224232720384081, guid: 750365ce32a2baa4495bad0b07a95305, type: 3}
+    smokeAt: {x: 0.71, y: 5.7, z: 22.38}
+  farmRoute: Farm_Island/WagonRoute_ToTradeIsland
+  clear:
+  - "Ho\u015F geldin! K\xF6pr\xFCy\xFC onard\u0131\u011F\u0131n iyi oldu, tarlam
+    g\xF6z\xFCm\xFCn \xF6n\xFCnde yabanile\u015Fti."
+  - "F\u0131rt\u0131na her yeri odun ve ta\u015Fla doldurdu. B\xF6yle topra\u011Fa
+    saban giremez."
+  - "\u015Eu yan\u0131mdaki tarlada ne kadar odun ve ta\u015F varsa temizle, sonra
+    yan\u0131ma gel."
+  seeds:
+  - "Topra\u011Fa bak, nas\u0131l da havaland\u0131! Ama ekecek tohumum yok."
+  - "\xDC\xE7 \xE7uval tohumum vard\u0131, f\u0131rt\u0131na hepsini savurdu. Biri
+    bu adada, di\u011Ferleri k\xF6y\xFCn oralarda bir yerde olmal\u0131."
+  - "\xC7uvallar\u0131 bulup tarlaya ek."
+  water:
+  - "Tohumlar toprakta! \u015Eimdi susuz b\u0131rakmayal\u0131m."
+  - "Kuyudan kova kova su \xE7ekip tarlaya d\xF6k. \xDC\xE7 kova yeter."
+  thanks:
+  - "\u015Eu ba\u015Faklara bak! Bu tarla y\u0131llard\u0131r b\xF6yle sararmam\u0131\u015Ft\u0131."
+  - "Bundan sonras\u0131 bende. Hasad\u0131 kasalara koyup raylar\u0131n yan\u0131na
+    dizece\u011Fim."
+  clearNext:
+  - "\u0130\u015Fler b\xFCy\xFCyor! Bir tarla daha ekebiliriz."
+  - "S\u0131radaki tarlan\u0131n odununu, ta\u015F\u0131n\u0131 temizler misin?"
+  waterNext:
+  - "Tohumu ge\xE7en hasattan ay\u0131rm\u0131\u015Ft\u0131m, hemen ektim."
+  - "\xDC\xE7 kova su d\xF6kersen bu tarla da canlan\u0131r."
+  thanksNext:
+  - "Bir tarla daha sarard\u0131! Hasat art\u0131k daha \xE7abuk birikecek."
+  seedsNeeded: 3
+  waterNeeded: 3
+  seedSack: {fileID: 6470949810692096871, guid: 88283c50a9015ea43a42bf3ce8e8b7c0, type: 3}
+  waterBucket: {fileID: 9174017826462352739, guid: e0ce20ad5637a44489b6e94e53492d8b, type: 3}
+  crop: {fileID: 6614688800218383285, guid: b9d17f472e9748343be54ff3d112a98c, type: 3}
+  splash: {fileID: 8205706795460263314, guid: 326e86d5729c54e479798cacab220bb2, type: 3}
+  sacks:
+  - {x: 48.385456, y: 1.0000005, z: 27.964724}
+  - {x: 6.5, y: 1.0000005, z: 42}
+  - {x: -20, y: 1.0000005, z: 41}
+  wells:
+  - Farm_Island/Buildings/Props/Well
+  - Well
+  - Trade_Island/MarketPlaza/Decor/rpgpp_lt_well_01
+  tradeBridge: Trade_Island/Bridge_ToCentralIsland
+  smith: {fileID: 8501362063056066201, guid: 12dbb1cbc36019445a643deac0d3b1aa, type: 3}
+  orders:
+  - id: saw
+    gift: 4
+    afterMine: 
+    errands:
+    - track: Demir getir
+      item: 5
+      amount: 3
+      ask:
+      - "Oca\u011F\u0131m\u0131 yeniden yakan sensin demek! Borcumu unutmam."
+      - "Mobilyac\u0131n\u0131n testeresini duydum. \xD6yle b\u0131\xE7ak i\xE7in
+        temiz demir ister."
+      - "Tarla Adas\u0131'nda bir damar var, k\xF6pr\xFCn\xFCn ucuna yak\u0131n.
+        3 demir getir."
+      maker: {fileID: 0}
+      findMaker: 
+      makerTrack: 
+      price: 0
+      priceAmount: 0
+      needsField: 0
+      makerAsk: []
+      makerThanks: 
+      product: {fileID: 0}
+    - track: "Ekme\u011Fi demirciye g\xF6t\xFCr"
+      item: 10
+      amount: 1
+      ask:
+      - "G\xFCzel demir, tok sesli."
+      - "Benim karn\u0131m da tok olsa... F\u0131rt\u0131nadan beri s\u0131cak lokma
+        g\xF6rmedim."
+      - "F\u0131r\u0131n\u0131n bacas\u0131 t\xFCt\xFCyormu\u015F. Bir ekmek kap
+        gel, \xE7ekici \xF6yle kald\u0131ray\u0131m."
+      maker: {fileID: 6837834092925097443, guid: e63efc69aaf169341a57d825364d6c73, type: 3}
+      findMaker: "F\u0131r\u0131nc\u0131dan ekmek iste"
+      makerTrack: 
+      price: 2
+      priceAmount: 0
+      needsField: 0
+      makerAsk: []
+      makerThanks: "Demirciye ekmek mi? O koca kollar bo\u015Funa de\u011Fil! Al,
+        daha duman\u0131 \xFCst\xFCnde."
+      product: {fileID: 5465180720267124686, guid: 77b5eadec6c188349bcaee00dce5103a, type: 3}
+    forging:
+    - "Oh, bu ekmek adama iki \xF6rs kald\u0131rt\u0131r!"
+    - "\u015Eimdi geri dur, k\u0131v\u0131lc\u0131m s\u0131\xE7ramas\u0131n."
+    forgeSeconds: 20
+    ready:
+    - "Al, t\xFCy gibi hafif, jilet gibi keskin."
+    - "Di\u015Flerine dokunma! Do\u011Fru mobilyac\u0131ya g\xF6t\xFCr."
+    making: "Testere d\xF6v\xFCl\xFCyor"
+    take: Testereyi al
+    done: "Demirci: Testere haz\u0131r, gel al!"
+    got: 
+    product: {fileID: 8428920717184645731, guid: 735f9c8325b5df6408a3bad43c78eca7, type: 3}
+    again: "Koca b\u0131\xE7a\u011F\u0131 kaybettin ha? Neyse ki bir tane daha d\xF6vm\xFC\u015Ft\xFCm."
+  - id: wrench
+    gift: 1
+    afterMine: 
+    errands:
+    - track: "\xD6rs i\xE7in ta\u015F getir"
+      item: 0
+      amount: 3
+      ask:
+      - "Testere tamam, s\u0131ra sana olan borcumda. Bor\xE7lu kalmay\u0131 hi\xE7
+        sevmem."
+      - "F\u0131rt\u0131na adalardaki b\xFCt\xFCn trenleri raydan \xE7\u0131kard\u0131.
+        Sende onlar\u0131 kald\u0131racak g\xF6z var, bir tek aletin eksik."
+      - "Sa\u011Flam bir \u0130ngiliz anahtar\u0131 d\xF6verim. Ama \xF6rs\xFCm\xFCn
+        aya\u011F\u0131 \xE7\xF6km\xFC\u015F: 3 ta\u015F getir."
+      maker: {fileID: 0}
+      findMaker: 
+      makerTrack: 
+      price: 0
+      priceAmount: 0
+      needsField: 0
+      makerAsk: []
+      makerThanks: 
+      product: {fileID: 0}
+    - track: "Tren hurdas\u0131 getir"
+      item: 13
+      amount: 3
+      ask:
+      - "\xD6rs dimdik! \u015Eimdi bana tren \xE7eli\u011Fi laz\u0131m, en iyisi
+        odur."
+      - "Trenler devrilince par\xE7alar\u0131 sa\u011Fa sola sa\xE7\u0131ld\u0131.
+        Tarladaki trenin \xE7evresine bak, gerisi k\xF6ye ve iskeleye u\xE7mu\u015Ftur."
+      - "3 par\xE7a hurda yeter."
+      maker: {fileID: 0}
+      findMaker: 
+      makerTrack: 
+      price: 0
+      priceAmount: 0
+      needsField: 0
+      makerAsk: []
+      makerThanks: 
+      product: {fileID: 0}
+    - track: Bir kova su getir
+      item: 8
+      amount: 1
+      ask:
+      - "Tam arad\u0131\u011F\u0131m \xE7elik!"
+      - "K\u0131zg\u0131n demir suya girmeden sertle\u015Fmez. Kuyudan bir kova su
+        \xE7ek, getir."
+      maker: {fileID: 0}
+      findMaker: 
+      makerTrack: 
+      price: 0
+      priceAmount: 0
+      needsField: 0
+      makerAsk: []
+      makerThanks: 
+      product: {fileID: 0}
+    forging:
+    - "Cosss! Bu sesi \xF6zlemi\u015Fim."
+    - "Gerisi \xE7ekicin i\u015Fi. Birazdan haz\u0131r olur."
+    forgeSeconds: 20
+    ready:
+    - "Al bakal\u0131m, avucuna tam oturdu! Bununla s\u0131k\u0131lmayacak c\u0131vata
+      yok."
+    - "Raydan \xE7\u0131km\u0131\u015F bir tren g\xF6r\xFCrsen yan\u0131na git, gerisini
+      ellerin bilir."
+    making: "Anahtar d\xF6v\xFCl\xFCyor"
+    take: "Anahtar\u0131n\u0131 al"
+    done: "Demirci: Anahtar\u0131n haz\u0131r, gel al!"
+    got: "Art\u0131k bir \u0130ngiliz anahtar\u0131n var!\nRaydan \xE7\u0131km\u0131\u015F
+      trenleri onarabilirsin."
+    product: {fileID: 0}
+    again: 
+  - id: crossbow
+    gift: 0
+    afterMine: 
+    errands:
+    - track: "Oca\u011Fa odun getir"
+      item: 1
+      amount: 4
+      ask:
+      - "Trenler yeniden t\xFCtecek desene! Peki orman\u0131n sesini duydun mu?"
+      - "Oduncunun duydu\u011Fu t\u0131k\u0131rt\u0131lar bo\u015Funa de\u011Fil.
+        Orman iskelet dolu, silahs\u0131z d\xF6nemezsin."
+      - "Sana bir arbalet yapar\u0131m ama iyisi bir g\xFCnde \xE7\u0131kmaz. \xD6nce
+        oca\u011F\u0131 iyice harlayal\u0131m: 4 odun getir."
+      maker: {fileID: 0}
+      findMaker: 
+      makerTrack: 
+      price: 0
+      priceAmount: 0
+      needsField: 0
+      makerAsk: []
+      makerThanks: 
+      product: {fileID: 0}
+    - track: "G\xF6k demiri getir"
+      item: 9
+      amount: 4
+      ask:
+      - "Ocak harland\u0131! Ama bildi\u011Fimiz demir o kemiklere i\u015Flemez."
+      - "F\u0131rt\u0131na gecesi g\xF6kten parlayan kara ta\u015Flar d\xFC\u015Ft\xFC.
+        K\xF6ye, tarlalara, iskeleye da\u011F\u0131ld\u0131lar."
+      - "Kazmanla k\u0131r\u0131p 4 par\xE7a g\xF6k demiri getir."
+      maker: {fileID: 0}
+      findMaker: 
+      makerTrack: 
+      price: 0
+      priceAmount: 0
+      needsField: 0
+      makerAsk: []
+      makerThanks: 
+      product: {fileID: 0}
+    - track: "Urgan\u0131 demirciye g\xF6t\xFCr"
+      item: 11
+      amount: 1
+      ask:
+      - "\u0130\u015Fte bu! \u015Eu par\u0131lt\u0131ya bak... G\xF6vdesi haz\u0131r
+        say\u0131l\u0131r."
+      - "\u015Eimdi kiri\u015Fi laz\u0131m: gerildi mi \u015Fark\u0131 s\xF6yleyen,
+        sa\u011Flam bir urgan."
+      - "B\xF6ylesini bir tek \xE7ift\xE7i b\xFCker. Tarlas\u0131 yoluna girdiyse
+        seni k\u0131rmaz."
+      maker: {fileID: 4339144732558912441, guid: 9896dd927da83fb48a02fb803dbf5f4e, type: 3}
+      findMaker: "\xC7ift\xE7iden urgan iste"
+      makerTrack: Odun getir
+      price: 1
+      priceAmount: 2
+      needsField: 1
+      makerAsk:
+      - "Arbalet kiri\u015Fi mi? Saplar\u0131 b\xFCk\xFCp en sa\u011Flam\u0131n\u0131
+        yapar\u0131m."
+      - "Ama \xE7\u0131kr\u0131\u011F\u0131m\u0131n aya\u011F\u0131 k\u0131r\u0131k.
+        2 odun getir, onar\u0131p i\u015Fe koyulay\u0131m."
+      makerThanks: "Al bakal\u0131m, \xF6k\xFCz \xE7ekse kopmaz! Demirciye selam
+        s\xF6yle."
+      product: {fileID: 8372829437911886495, guid: 9579163c8115b2045b4554cb84d1e347, type: 3}
+    forging:
+    - "Her \u015Fey tamam! Odun, g\xF6k demiri, urgan..."
+    - "\u015Eimdi i\u015F bende. Ocak tam k\u0131vam\u0131nda, birazdan haz\u0131r
+      olur."
+    forgeSeconds: 30
+    ready:
+    - "\u0130\u015Fte arbaletin! G\xF6k demiri u\xE7lu oklar\u0131 kendi yolunu bulur."
+    - "Unutma: y\xFCr\xFCrken ni\u015Fan al\u0131nmaz. \u0130skelet yakla\u015F\u0131nca
+      ka\xE7, durunca arbalet i\u015Fini bilir."
+    making: "Arbalet d\xF6v\xFCl\xFCyor"
+    take: Arbaletini al
+    done: "Demirci: Arbaletin haz\u0131r, gel al!"
+    got: "Art\u0131k bir arbaletin var!\nDurunca yak\u0131ndaki d\xFC\u015Fmana kendi
+      ate\u015F eder."
+    product: {fileID: 0}
+    again: 
+  - id: shotgun
+    gift: 2
+    afterMine: Quarry_Mine
+    errands:
+    - track: "Golemin k\xF6z\xFCn\xFC getir"
+      item: 14
+      amount: 1
+      ask:
+      - "Madenin alt\u0131ndaki g\xFCmb\xFCrt\xFC kesildi. Golemi ger\xE7ekten devirdin
+        ha!"
+      - "Dedem anlat\u0131rd\u0131: golemlerin g\xF6\u011Fs\xFCnde hi\xE7 s\xF6nmeyen
+        bir k\xF6z yanarm\u0131\u015F. Vurdun mu g\xF6k gibi patlarm\u0131\u015F."
+      - "O k\xF6z\xFC bana getir, arbaletten \xE7ok daha g\xFCr\xFClt\xFCl\xFC bir
+        \u015Fey yapay\u0131m. Yan\u0131nda de\u011Filse madenin kap\u0131s\u0131na
+        bak."
+      maker: {fileID: 0}
+      findMaker: 
+      makerTrack: 
+      price: 0
+      priceAmount: 0
+      needsField: 0
+      makerAsk: []
+      makerThanks: 
+      product: {fileID: 0}
+    - track: "Namlu i\xE7in demir getir"
+      item: 5
+      amount: 4
+      ask:
+      - "Vay can\u0131na, h\xE2l\xE2 yan\u0131yor! Bunu ancak kal\u0131n demir zapt
+        eder."
+      - "Namlusu i\xE7in 4 demir getir."
+      maker: {fileID: 0}
+      findMaker: 
+      makerTrack: 
+      price: 0
+      priceAmount: 0
+      needsField: 0
+      makerAsk: []
+      makerThanks: 
+      product: {fileID: 0}
+    - track: "Kundak i\xE7in odun getir"
+      item: 1
+      amount: 3
+      ask:
+      - "Namlu tamam, i\xE7inden nas\u0131l k\u0131zard\u0131\u011F\u0131na bak!"
+      - "Kunda\u011F\u0131 sa\u011Flam olmal\u0131, yoksa geri teper de seni u\xE7urur.
+        3 odun getir."
+      maker: {fileID: 0}
+      findMaker: 
+      makerTrack: 
+      price: 0
+      priceAmount: 0
+      needsField: 0
+      makerAsk: []
+      makerThanks: 
+      product: {fileID: 0}
+    forging:
+    - "\u015Eimdi biraz geri dur. K\xF6ze her vuru\u015Fumda d\xFCkk\xE2n sallan\u0131yor!"
+    - "Birazdan haz\u0131r olur."
+    forgeSeconds: 40
+    ready:
+    - "\u0130\u015Fte pompal\u0131 t\xFCfe\u011Fin! \xD6n\xFCne kim gelirse hepsini
+      birden savurur."
+    - "Yaln\u0131z menzili k\u0131sa, yava\u015F da dolar. Arbaletini de elden b\u0131rakma."
+    making: "T\xFCfek d\xF6v\xFCl\xFCyor"
+    take: "T\xFCfe\u011Fini al"
+    done: "Demirci: T\xFCfe\u011Fin haz\u0131r, gel al!"
+    got: "Art\u0131k bir pompal\u0131 t\xFCfe\u011Fin var!\nSa\u011F alttaki d\xFC\u011Fmeyle
+      silah de\u011Fi\u015Ftirirsin."
+    product: {fileID: 0}
+    again: 
+  - id: ranger
+    gift: 3
+    afterMine: Crystal_Mine
+    errands:
+    - track: "B\xFCy\xFCc\xFCn\xFCn g\xF6z\xFCn\xFC getir"
+      item: 15
+      amount: 1
+      ask:
+      - "B\xFCy\xFCc\xFCy\xFC yendin demek! Peki asas\u0131ndaki g\xF6z\xFC g\xF6rd\xFCn
+        m\xFC?"
+      - "O g\xF6z iskeletleri karanl\u0131kta bile se\xE7ermi\u015F. K\u0131ym\u0131klar\u0131n\u0131
+        arbalet ni\u015Fang\xE2h\u0131na taksak, korucular hi\xE7birini ka\xE7\u0131rmaz."
+      - "G\xF6z\xFC bana getir. Yan\u0131nda de\u011Filse ma\u011Faran\u0131n kap\u0131s\u0131na
+        bak."
+      maker: {fileID: 0}
+      findMaker: 
+      makerTrack: 
+      price: 0
+      priceAmount: 0
+      needsField: 0
+      makerAsk: []
+      makerThanks: 
+      product: {fileID: 0}
+    - track: "Arbaletler i\xE7in demir getir"
+      item: 5
+      amount: 5
+      ask:
+      - "H\xE2l\xE2 bana bak\u0131yor, t\xFCylerim \xFCrperdi!"
+      - "Bunu k\u0131ym\u0131k k\u0131ym\u0131k b\xF6ler, her adaya yetiririm. Arbaletler
+        i\xE7in 5 demir getir."
+      maker: {fileID: 0}
+      findMaker: 
+      makerTrack: 
+      price: 0
+      priceAmount: 0
+      needsField: 0
+      makerAsk: []
+      makerThanks: 
+      product: {fileID: 0}
+    - track: "Ni\u015Fang\xE2h i\xE7in elmas getir"
+      item: 4
+      amount: 1
+      ask:
+      - "Yaylar tamam. G\xF6z k\u0131ym\u0131klar\u0131n\u0131 kesecek sert bir \u015Fey
+        laz\u0131m."
+      - Bir elmas getir, gerisi bende.
+      maker: {fileID: 0}
+      findMaker: 
+      makerTrack: 
+      price: 0
+      priceAmount: 0
+      needsField: 0
+      makerAsk: []
+      makerThanks: 
+      product: {fileID: 0}
+    forging:
+    - "Yaylar\u0131 geriyorum. G\xF6z her \xE7eki\xE7 sesinde k\u0131rp\u0131yor,
+      inan\u0131r m\u0131s\u0131n?"
+    - "Birazdan haz\u0131r olur."
+    forgeSeconds: 45
+    ready:
+    - "\u0130\u015Fte oldu! Bunlarla ni\u015Fan alan \u0131skalamaz."
+    - "Adalar\u0131n k\u0131y\u0131s\u0131ndaki eski n\xF6bet direklerini bilirsin.
+      Oray\u0131 onar, bir korucu gelip g\xF6revi devral\u0131r."
+    - "Korucusu olan adada k\xF6yl\xFCler rahat uyur."
+    making: "Korucu arbaletleri yap\u0131l\u0131yor"
+    take: Arbaletleri al
+    done: "Demirci: Korucular\u0131n arbaletleri haz\u0131r!"
+    got: "Korucular g\xF6reve haz\u0131r!\nAdalardaki eski n\xF6bet direkleri onlar\u0131
+      bekliyor."
+    product: {fileID: 0}
+    again: 
+  scrap: {fileID: 5111410567570092783, guid: 4913c780cae318349bd2f01ebb140b35, type: 3}
+  scraps:
+  - {x: 36.54343, y: 1.0000005, z: 28.254454}
+  - {x: 42.095142, y: 1.0000005, z: 19.952557}
+  - {x: 23.343504, y: 1.0000005, z: 56.615055}
+  - {x: -2.6642756, y: 1.0000005, z: 44.369324}
+  wrench: {fileID: 919132149155446097, guid: b1802c5b2f6f6c942b63b01b37d08c25, type: 3}
+  wrenchTurn: {x: 0, y: 0, z: 0}
+  wrenchIcon: {fileID: 21300000, guid: 64a1c59f88d503f48967ec0146d246c6, type: 3}
+  skyIron: {fileID: 5393061188067721116, guid: 9437a5df3d378c04da07ba80c415566a, type: 3}
+  shards:
+  - {x: -22, y: 1.0000005, z: 46}
+  - {x: 8.698729, y: 1.0000005, z: 52.31317}
+  - {x: 48.25602, y: 1.0000005, z: 36.579987}
+  - {x: 32.260227, y: 1.0000005, z: 20.123446}
+  - {x: 22, y: 1.0000005, z: 63}

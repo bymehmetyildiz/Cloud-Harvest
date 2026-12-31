@@ -184,6 +184,7 @@ public static partial class WorldBeautifier
 
         ApplyAtmosphere(info);
         ReportMissingPrefabs();
+        RaiseMineHills();
         Undo.RegisterCreatedObjectUndo(rootGo, "Beautify World");
         EditorSceneManager.MarkSceneDirty(scene);
         Debug.Log($"[World] Manzara kuruldu: {islands.Count} ada, {islets.Count} adacık, obje={spawned}.");

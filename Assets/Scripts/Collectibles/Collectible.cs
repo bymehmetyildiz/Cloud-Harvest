@@ -20,6 +20,11 @@ public class Collectible : MonoBehaviour
     [Tooltip("Kapalıysa yalnızca manzaradır: buton çıkmaz, oyuncu ve işçi toplayamaz (çam olmayan ağaçlar).")]
     public bool harvestable = true;
 
+    /// <summary>Bir daha gelmeyecek bir kaynak bitti (kayıt için).</summary>
+    public static event Action<Collectible> Finished;
+    /// <summary>Kaynağı kayıtta tanıtan ad: sahnedeki yeri değişmez.</summary>
+    public string SaveId => name + "@" + Mathf.RoundToInt(transform.position.x * 10) + "," + Mathf.RoundToInt(transform.position.y * 10) + "," + Mathf.RoundToInt(transform.position.z * 10);
+
     public event Action<Collectible> Depleted;
     public event Action<Collectible> Regrown;
 
@@ -71,7 +76,7 @@ public class Collectible : MonoBehaviour
         int taken = Mathf.Min(power, Remaining);
         Remaining -= taken;
         if (Remaining > 0) return taken;
-        if (renewal == Renewal.OneTime) gameObject.SetActive(false);
+        if (renewal == Renewal.OneTime) { gameObject.SetActive(false); Finished?.Invoke(this); }
         else StartCoroutine(Regrow());
         Depleted?.Invoke(this);
         return taken;
@@ -89,6 +94,14 @@ public class Collectible : MonoBehaviour
             if (d <= bestSqr) { bestSqr = d; best = c; }
         }
         return best;
+    }
+
+    /// <summary>Şu an toplanabilenler, yakından uzağa.</summary>
+    public static List<Collectible> Around(CollectibleType type, Vector3 from, float range)
+    {
+        List<Collectible> found = all.FindAll(c => c.collectibleType == type && c.CanHarvest && (c.transform.position - from).sqrMagnitude < range * range);
+        found.Sort((a, b) => (a.transform.position - from).sqrMagnitude.CompareTo((b.transform.position - from).sqrMagnitude));
+        return found;
     }
 
     /// <summary>Türü ne olsun, kenarına range kadar yaklaşılmış en yakın kaynak; önde olan yeğlenir.</summary>
@@ -261,6 +274,21 @@ public enum CollectibleType
     Gold,
     Diamond,
     Metal,
+    Trade, // köylülerin ürettiği, tüccara satılan mal kasası; kaynak olarak kullanılmaz
+    Seed,  // tohum çuvalı
+    Water, // su dolu kova
+    SkyIron, // gökten düşen demir; yalnızca demirci ister
+    Bread, // fırıncının ekmeği
+    Rope,  // çiftçinin urganı
+    Vegetable, // köy bahçesinin ürünü
+    Scrap, // bozuk trenden kopan hurda; yalnızca demirci ister
+    Ember, // golemin sönmeyen közü; yalnızca demirci ister
+    Eye,   // büyücünün gözü; yalnızca demirci ister
+    Wheat, // bahçıvanın biçtiği buğday; fırıncıya gider
+    Furniture, // mobilyacının yaptığı eşya
+    Saw, // demircinin dövdüğü testere bıçağı; mobilyacıya gider
+    Hen, // çiftçinin kaçan tavuğu; kümese taşınır
+    GreenSeed, // çiftçinin sebze tohumu; bahçıvana gider
 }
 
 public enum Renewal
